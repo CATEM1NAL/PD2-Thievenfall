@@ -252,4 +252,17 @@ Hooks:PostHook(WeaponTweakData, "init", "CrimDusk_WeaponTweakInit", function(sel
   self.huntsman.has_description = true
   self.ksg.has_description = true
   self.huntsman.burst = { fire_rate = 0 }
+
+  -- CAR-4 exclusive set
+  self.new_m4.timers.deploy_bipod = 1
+  self.new_m4.bipod_camera_spin_limit = 40
+  self.new_m4.bipod_camera_pitch_limit = 15
+  self.new_m4.bipod_weapon_translation = Vector3(-8.5, 12, 0)
+  self.new_m4.bipod_deploy_multiplier = 1
+  self.new_m4.animations.bipod_enter = "bipod_enter"
+  self.new_m4.animations.bipod_exit = "bipod_exit"
+  self.new_m4.animations.bipod_recoil = "bipod_recoil"
+  self.new_m4.animations.bipod_recoil_enter = "bipod_recoil"
+  self.new_m4.animations.bipod_recoil_loop = "bipod_recoil_loop"
+  self.new_m4.animations.bipod_recoil_exit = "bipod_recoil_exit"
 end)

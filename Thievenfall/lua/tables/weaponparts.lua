@@ -97,7 +97,7 @@ Global.CrimDusk.weapon_parts = {
 
   perks = {
     wpn_fps_snp_victor_sbr_kit = { "fire_mode_burst" },
-    wpn_fps_m4_upg_fg_mk12  = { "silencer", "bipod" },
+    wpn_fps_m4_upg_fg_mk12  = { "silencer" },
   },
 
   stats = {

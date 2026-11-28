@@ -100,6 +100,15 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
     value = 1
   }
 
+  -- M4 exclusive set (TODO; get this working)
+  self.parts.wpn_fps_m4_upg_fg_mk12_bipod_dummy = {
+    a_obj = "a_body", type = "bipod", sub_type = "bipod", stats = { value = 1 },
+    animations = { deploy = "deploy", undeploy = "undeploy" }, perks = { "bipod" },
+    unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy"
+  }
+
+  --table.insert(self.parts.wpn_fps_m4_upg_fg_mk12.adds, "wpn_fps_m4_upg_fg_mk12_bipod_dummy")
+
   -- Descriptions
   self.parts.wpn_fps_m4_upg_fg_mk12.has_description = true
   self.parts.wpn_fps_m4_upg_fg_mk12.desc_id = "bm_wp_m4_upg_fg_mk12_desc"
