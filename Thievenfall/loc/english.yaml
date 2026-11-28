@@ -59,9 +59,11 @@ heist_cd_tutorial: "Back To Basics"
 heist_cd_tutorial_briefing: "It's been a while since you guys took on a job so I figured we'd start off easy. Wipe your records, and then we'll hit a club out of hours."
 
 heist_arm_temp: "Armored Transport"
+heist_arm_wrapper: "Armored Transport"
 heist_arm_crimenet: "I managed to dig up some info on a few GenSec truck routes. If we act fast enough we'll be gone before they even know what happened.\n\n» Break into the immobilized trucks\n» Crack open the strongboxes\n» Get the loot to the getaway vehicle"
 
 heist_bomb: "The Bomb"
+heist_cd_bomb: "The Bomb"
 heist_bomb_crimenet: "Our girl's no stranger to weapons, and she's got her eyes on something very special. A high yield explosive is currently being transported through D.C. and the Butcher wants to get her hands on it before it's decommissioned. Our best bet is to either hit it while it's docked, or intercept it in transit - we'll let you know which when we're ready.\n\n» Locate and steal the bomb"
 
 heist_cd_erection_wrapper: "Election Day"
@@ -79,9 +81,12 @@ heist_hox_3: "Revenge"
 heist_hox_3_hl: "Revenge"
 
 heist_firestarter_1_hl: "Firestarter"
+heist_cd_firestarter1: "Firestarter"
 heist_firestarter_2_hl: "Hornet's Nest"
+heist_cd_firestarter2: "Hornet's Nest"
 
 heist_framing_frame_3_hl: "Political Suicide"
+heist_cd_frame3: "Political Suicide"
 
 heist_kenaz_full: "Bain's 11"
 heist_kenaz_hl: "Bain's 11"
@@ -103,6 +108,7 @@ heist_family_hl: "Family Jewels"
 
 heist_branchbank: "First Harvest"
 heist_branchbank_hl: "First Harvest"
+heist_branchbank_prof: "First Harvest"
 
 heist_friend: "The World Is Yours"
 heist_friend_hl: "The World Is Yours"
@@ -177,6 +183,11 @@ heist_fex_hl: "Murder Masquerade"
 # Unchanged from original names, but show up bugged on main menu otherwise
 heist_cd_biker1: "Lion's Den"
 heist_cd_biker2: "Interception"
+heist_ukrainian_job_prof: "Ukrainian Job"
+heist_cd_watchdogs1_wrapper: "Truck Load"
+heist_cd_watchdogs2_wrapper: "Boat Load"
+heist_cd_bigoil: "Engine Problem"
+heist_cd_rats: "Cook Off"
 
 heist_skm_mallcrasher_crimenet: "Who wants to go shopping?"
 
@@ -550,11 +561,17 @@ bm_wp_upg_ns_shot_shark: "Shark Brake"
 bm_wp_upg_shot_ns_king: "King Flash Hider"
 
 bm_wp_shak12_ns_suppressor: "Yefimovich Suppressor"
-
 bm_wp_shak12_o_carry_dummy: "Carry Handle"
 
-bm_wp_upg_a_grenade_launcher_hornet_desc: "Fire a burst of armor penetrating rounds."
 bm_wp_uupg_o_schmidt: "Orbit Scope  x2.5  /"
+
+## Descriptions
+bm_wp_upg_a_grenade_launcher_hornet_desc: "Fire a burst of armor penetrating rounds."
+
+bm_wp_victor_sbr_desc: "Burst-fire conversion kit."
+bm_wp_m4_upg_fg_mk12_desc: "LSW conversion kit, enabling weapon mounting."
+bm_wp_g17_ck_desc: "5.7x28mm conversion kit. Penetrates body armor."
+bm_wp_deagle_conversionkit_desc: ".50AE conversion kit. Penetrates enemies."
 
 # Deployables
 bm_equipment_ammo_bag_desc: "Contains enough ammo to fully refill one weapon and half of another weapon. Can be upgraded with Enforcer skills."
@@ -725,6 +742,7 @@ bm_grenade_damage_control_desc: "Press the throwable key to negate stacked damag
 
 # Black Market
 bm_menu_stamina: "Recovery Time"
+bm_menu_totalammo: "UNUSED; WIP!"
 menu_bm_total_cost: ""
 
 # Infamy
