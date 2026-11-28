@@ -16,8 +16,8 @@ local attachments = {
   sniper_iron = { concealment = 2, value = 4 },
 
   -- Mags
-  quadstack = { extra_ammo = 30, reload = -2 },
-  low_capacity = { extra_ammo = -10, reload = 10 },
+  quadstack = { extra_ammo = 30, reload = -2, extra_mags = -1 },
+  low_capacity = { extra_ammo = -10, reload = 10, extra_mags = 1 },
   quickpull = { reload = 4 },
 
   -- Barrels
@@ -36,11 +36,11 @@ Global.CrimDusk.weapon_parts = {
   mags = {
     wpn_fps_upg_m4_m_straight_vanilla = { reload = 10 },
 
-    wpn_fps_sho_basset_m_extended = { extra_ammo = 5, reload = -4 },
-    wpn_fps_sho_aa12_mag_drum = { extra_ammo = 12, reload = -4 },
+    wpn_fps_sho_basset_m_extended = { extra_ammo = 5, reload = -4, extra_mags = -1 },
+    wpn_fps_sho_aa12_mag_drum = { extra_ammo = 12, reload = -4, extra_mags = -1 },
     wpn_fps_m4_uupg_m_std = { extra_ammo = 10 },
     wpn_fps_sho_bleckert_magazine_horse = { extra_ammo = 2, reload = -1 },
-    wpn_fps_smg_shepheard_mag_extended = { extra_ammo = 10, reload = -2 },
+    wpn_fps_smg_shepheard_mag_extended = { extra_ammo = 10, reload = -2, extra_mags = -1 },
 
     wpn_fps_upg_m4_m_quad = attachments.quadstack,
     wpn_fps_upg_ak_m_quad = attachments.quadstack,
@@ -57,6 +57,7 @@ Global.CrimDusk.weapon_parts = {
   },
 
   custom_stats = {
+    -- DMR kits
     wpn_fps_upg_ass_m4_b_beowulf = attachments.dmr_kit,
     wpn_fps_upg_ass_ak_b_zastava = attachments.dmr_kit,
     wpn_fps_ass_g3_b_sniper = attachments.dmr_kit,
@@ -65,6 +66,7 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_ass_vhs_b_sniper = { fire_rate_multiplier = 0.5, ammo_pickup_min_mul = 0.34, ammo_pickup_max_mul = 0.34, movement_speed = 0.95 },
     wpn_fps_ass_galil_fg_sniper = attachments.dmr_kit,
 
+    -- Short barrels
     wpn_fps_ass_g3_b_short = attachments.short_barrel,
     wpn_fps_ass_famas_b_short = attachments.short_barrel,
     wpn_fps_ass_vhs_b_short = attachments.short_barrel,
@@ -84,7 +86,18 @@ Global.CrimDusk.weapon_parts = {
 
     wpn_fps_upg_i_singlefire = { fire_rate_multiplier = 0.5 },
     wpn_fps_upg_i_autofire = { fire_rate_multiplier = 1.1 },
-    wpn_fps_upg_i_burstfire = { fire_rate_multiplier = 1.25 }
+    wpn_fps_upg_i_burstfire = { fire_rate_multiplier = 1.25 },
+
+    -- Exclusive sets
+    wpn_fps_snp_victor_sbr_kit = { fire_rate_multiplier = 5, ammo_pickup_min_mul = 1.05, ammo_pickup_max_mul = 1.05 },
+    wpn_fps_m4_upg_fg_mk12 = { can_shoot_through_enemy = true, fire_rate_multiplier = 1.2, ammo_pickup_min_mul = 0.95, ammo_pickup_max_mul = 0.95 },
+    wpn_fps_pis_g17_ck = { armor_piercing_add = 1, can_shoot_through_enemy = true, ammo_pickup_min_mul = 0.8, ammo_pickup_max_mul = 0.8 },
+    wpn_fps_pis_deagle_ck = { can_shoot_through_enemy = true, ammo_pickup_min_mul = 0.75, ammo_pickup_max_mul = 0.75 },
+  },
+
+  perks = {
+    wpn_fps_snp_victor_sbr_kit = { "fire_mode_burst" },
+    wpn_fps_m4_upg_fg_mk12  = { "silencer", "bipod" },
   },
 
   stats = {
@@ -223,11 +236,13 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_upg_shot_ns_king = attachments.flash_hider,
     wpn_fps_upg_ns_duck = { concealment = -2, value = 1, spread_multi = { 2, 0.5 } },
 
+    -- Small suppressors
     wpn_fps_upg_ns_ass_smg_small = attachments.suppressor_small,
     wpn_fps_upg_ns_pis_small = attachments.suppressor_small,
     wpn_fps_lmg_kacchainsaw_ns_suppressor = attachments.suppressor_small,
     wpn_fps_upg_ns_shot_thick = attachments.suppressor_small,
 
+    -- Medium suppressors
     wpn_fps_upg_ns_ass_smg_medium = attachments.suppressor_med,
     wpn_fps_upg_ns_pis_medium = attachments.suppressor_med,
     wpn_fps_upg_ns_sho_salvo_large = attachments.suppressor_med,
@@ -236,6 +251,7 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_upg_ns_pis_putnik = attachments.suppressor_med,
     wpn_fps_upg_ak_ns_tgp = attachments.suppressor_med,
 
+    -- Large suppressors
     wpn_fps_upg_ns_ass_smg_large = attachments.suppressor_large,
     wpn_fps_upg_ns_pis_large = attachments.suppressor_large,
     wpn_fps_ass_shak12_ns_suppressor = attachments.suppressor_large,
@@ -245,10 +261,18 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_snp_siltstone_b_silenced = attachments.suppressor_large,
     wpn_fps_smg_mp7_b_suppressed = attachments.suppressor_large,
 
+    -- Custom suppressors
     wpn_fps_upg_ns_ass_filter = { concealment = -3, alert_size = 6, damage = -3, suppression = 5, value = 2 },
     wpn_fps_smg_mp5_fg_mp5sd = { concealment = -2, alert_size = 12, damage = -3, spread = 4, suppression = 15, value = 2 },
+    wpn_fps_snp_victor_ns_omega = { concealment = -2, alert_size = 9, spread = 1, suppression = 5, value = 1 },
 
     -- Stocks
     wpn_fps_snp_scout_s_pads_one = { concealment = 1, recoil = -1, spread = -1 },
+
+    -- Exclusive sets
+    wpn_fps_snp_victor_sbr_kit = { concealment = 1, damage = -41, recoil = 8, spread = -4, extra_mags = 1, value = 1 },
+    wpn_fps_m4_upg_fg_mk12 = { concealment = -5, damage = 10, alert_size = 12, recoil = -5, spread = -5, extra_mags = -1, suppression = 15, value = 4 },
+    wpn_fps_pis_g17_ck = { concealment = -2, damage = 34, suppression = -2, value = 1 },
+    wpn_fps_pis_deagle_ck = { concealment = -3, damage = 40, recoil = -4, spread = -2, suppression = -2, value = 1 },
   }
 }

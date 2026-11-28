@@ -251,4 +251,5 @@ Hooks:PostHook(WeaponTweakData, "init", "CrimDusk_WeaponTweakInit", function(sel
   self.bessy.special_damage_multiplier = 60
   self.huntsman.has_description = true
   self.ksg.has_description = true
+  self.huntsman.burst = { fire_rate = 0 }
 end)

@@ -28,7 +28,7 @@ Global.CrimDusk.campaign = {
 }
 
 -- Mid-heist diff scaling causes softlocks on these heists, needs to be disabled
-Global.CrimDusk.levels_no_diff_increase = { shoutout_raid = true, arena = true, peta = true, peta2 = true }
+Global.CrimDusk.levels_no_diff_increase = { shoutout_raid = true, arena = true, peta = true, peta2 = true, jolly = true }
 
 --[[ Set indices for specific event heists - doing it programmatically instead of via hardcoded values
      in case the campaign order changes in future (e.g. more Sidetrack heists, or a heist gets moved) ]]

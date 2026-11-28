@@ -112,7 +112,7 @@ Global.CrimDusk.weapons.classes = {
     siltstone = { dmg = "low", ap = "none" },
     qbu88 = { dmg = "low", ap = "none" },
     tti = { dmg = "low", ap = "none" },
-    victor = { dmg = "low", ap = "none" },
+    victor = { dmg = "low", acc = 21, ap = "none" },
     ching = { dmg = "low", ap = "none", rof = 150, chamber = 0 },
 
     msr = { dmg = "low", ap = "basic" },

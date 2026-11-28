@@ -14,12 +14,14 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
   end
 
   for Part, StatTable in pairs(Global.CrimDusk.weapon_parts.custom_stats) do self.parts[Part].custom_stats = StatTable end
+  for Part, PerkTable in pairs(Global.CrimDusk.weapon_parts.perks) do self.parts[Part].perks = PerkTable end
 
   -- Magazine capacities
   for magazine, data in pairs(Global.CrimDusk.weapon_parts.mags) do
     if not self.parts[magazine].stats then self.parts[magazine].stats = {} end
     if data.extra_ammo then self.parts[magazine].stats.extra_ammo = data.extra_ammo end
     if data.reload then self.parts[magazine].stats.reload = data.reload end
+    if data.extra_mags then self.parts[magazine].stats.extra_mags = data.extra_mags end
   end
 
   -- Overrides
@@ -97,6 +99,16 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
     min_damage_effect = 0.5, max_damage_effect = 0.5,
     value = 1
   }
+
+  -- Descriptions
+  self.parts.wpn_fps_m4_upg_fg_mk12.has_description = true
+  self.parts.wpn_fps_m4_upg_fg_mk12.desc_id = "bm_wp_m4_upg_fg_mk12_desc"
+
+  self.parts.wpn_fps_pis_g17_ck.has_description = true
+  self.parts.wpn_fps_pis_g17_ck.desc_id = "bm_wp_g17_ck_desc"
+
+  self.parts.wpn_fps_pis_deagle_ck.has_description = true
+  self.parts.wpn_fps_pis_deagle_ck.desc_id = "bm_wp_deagle_conversionkit_desc"
 
   --[[ for index, mod in ipairs(self.wpn_fps_ass_contraband.default_blueprint) do
     if mod == "wpn_fps_ass_contraband_gl_m203" then table.remove(self.wpn_fps_ass_contraband.default_blueprint, index) break end

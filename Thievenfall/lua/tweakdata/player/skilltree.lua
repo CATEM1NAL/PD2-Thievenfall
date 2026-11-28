@@ -882,8 +882,8 @@ Hooks:PostHook(SkillTreeTweakData, "init", "CrimDusk_SkillTreeTweakInit", functi
       name_id = "menu_hip_accuracy", desc_id = "menu_hip_accuracy_desc", icon_xy = { 7, 10 }
     }
     self.skills.mag_plus = {
-      { upgrades = { "weapon_clip_ammo_increase_1", "extra_ammo_multiplier1" }, cost = self.costs.default },
-      { upgrades = { "weapon_clip_ammo_increase_2", "extra_ammo_multiplier2" }, cost = self.costs.default },
+      { upgrades = { "weapon_clip_ammo_increase_1" }, cost = self.costs.default },
+      { upgrades = { "weapon_clip_ammo_increase_2" }, cost = self.costs.default },
       name_id = "menu_mag_plus", desc_id = "menu_mag_plus_desc", icon_xy = { 2, 0 }
     }
     self.skills.smg_rof = { -- REMOVED; REPLACED BY ILLEGAL PARTS
