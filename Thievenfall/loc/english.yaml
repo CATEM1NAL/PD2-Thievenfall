@@ -569,7 +569,7 @@ bm_wp_uupg_o_schmidt: "Orbit Scope  x2.5  /"
 bm_wp_upg_a_grenade_launcher_hornet_desc: "Fire a burst of armor penetrating rounds."
 
 bm_wp_victor_sbr_desc: "Burst-fire conversion kit."
-bm_wp_m4_upg_fg_mk12_desc: "LSW conversion kit, enabling weapon mounting."
+bm_wp_m4_upg_fg_mk12_desc: "LSW conversion kit."
 bm_wp_g17_ck_desc: "5.7x28mm conversion kit. Penetrates body armor."
 bm_wp_deagle_conversionkit_desc: ".50AE conversion kit. Penetrates enemies."
 
