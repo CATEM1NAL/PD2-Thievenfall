@@ -1,3 +1,50 @@
+--[[ **PLEASE READ BEFORE DOING ANYTHING**
+  This file dictates weapon mod stats. These are handled in a few different places as dictated by vanilla,
+  so it's important to get these right and put them in the right places. This file is only loaded on game launch,
+  meaning any modifications require a full restart to apply.
+
+  **weapon_parts.mags**: this table only modifies existing magazines. Any stats not included here are unchanged from vanilla.
+    In future this table will likely be deprecated and be merged into weapon_parts.stats.
+    Only uses the **extra_ammo**, **extra_mags**, and **reload** stats from **weapon_parts.stats**.
+
+  **weapon_parts.custom_stats**: encompasses more complex stat changes:
+    **fire_rate_multiplier**: Float. Modifies fire rate.
+    **ammo_pickup_[min/max]_mul**: Float. Modifies the minimum/maximum ammo pickup.
+    **movement_speed**: Float. Movement speed multiplier.
+    **armor_piercing_add**: Float. Chance of shots penetrating body armor. 1.0 = 100%.
+    **can_shoot_through_enemy**: Bool. Whether this mod enables bullet pen on characters.
+    **can_shoot_through_shield**: Bool. Whether this mod enables bullet pen on shields.
+    **can_shoot_through_wall**: Bool. Whether this mod enables bullet pen through walls.
+    **rays**: Int. How many shots the weapon fires at once with this mod (i.e. shotgun pellets).
+
+  **weapon_parts.perks**: special features.
+    **silencer**: this mod is a silencer.
+    **gadget**: this mod is a gadget.
+    **scope**: this mod is a sight.
+    **second_sight**: this mod is a backup sight.
+    **underbarrel**: this mod is an underbarrel.
+    **bipod**: this mod is a bipod.
+
+    **fire_mode_single**: lock the weapon to single shot.
+    **fire_mode_burst**: lock the weapon to burst-fire.
+    **fire_mode_auto**: lock the weapon to automatic.
+    **highlight**: automatically mark enemies when aiming at them.
+
+  **weapon_parts.stats**: the main stats as seen on the menu, alongside some others.
+    **extra_ammo**: Int, can be negative. Affects mag capacity.
+    **extra_mags**: Int, can be negative. Affects reserve mags.
+    **damage**: Int, can be negative. Affects damage.
+    **spread**: Int, can be negative - value is multiplied by 4 in-game. Affects accuracy.
+    **recoil**: Int, can be negative - value is multiplied by 4 in-game. Affects stability.
+    **suppression**: Int, can be negative. Value applies weirdly. Affects threat.
+    **reload**: Int, can be negative. Value applies weirdly. Affects reload time.
+
+    **alert_size**: Int, can be negative. Value applies weirdly. Affects gunshot alert distance.
+    **value**: Int, 1 to 10. Determines cost.
+
+    **desc**: Bool. Determines whether this mod has a description.
+]]
+
 local attachments = {
   -- Gadgets
   light = { concealment = -1, recoil = 2, value = 3 },
@@ -21,7 +68,7 @@ local attachments = {
   quickpull = { reload = 4 },
 
   -- Barrels
-  dmr_kit = { fire_rate_multiplier = 0.75, ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5, movement_speed = 0.95 },
+  dmr_kit = { fire_rate_multiplier = 0.65, ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5, movement_speed = 0.95 },
   short_barrel = { fire_rate_multiplier = 1.1, ammo_pickup_min_mul = 1.05, ammo_pickup_max_mul = 1.05, movement_speed = 1.05 },
 
   -- Barrel ext.
@@ -84,7 +131,7 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_lmg_m134_barrel_short = { movement_speed = 1.25 },
     wpn_fps_lmg_m134_body_upper_light = { movement_speed = 1.25 },
 
-    wpn_fps_upg_i_singlefire = { fire_rate_multiplier = 0.5 },
+    wpn_fps_upg_i_singlefire = { fire_rate_multiplier = 0.75 },
     wpn_fps_upg_i_autofire = { fire_rate_multiplier = 1.1 },
     wpn_fps_upg_i_burstfire = { fire_rate_multiplier = 1.25 },
 
@@ -176,22 +223,22 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_upg_ak_body_upperreceiver_zenitco = { recoil = 1, spread = -1, value = 1 },
 
     -- Lower receiver
-    wpn_fps_ass_tkb_body_pouch = { concealment = -2, recoil = 1, spread = -1, total_ammo_mod = 5, value = 1 },
-    wpn_fps_lmg_m134_body_upper_light = { total_ammo_mod = -10, recoil = 3, spread = -3, value = 1 },
+    wpn_fps_ass_tkb_body_pouch = { concealment = -2, extra_mags = 1, recoil = 1, spread = -1, value = 1 },
+    wpn_fps_lmg_m134_body_upper_light = { extra_ammo = -250, recoil = 3, spread = -3, value = 1, desc = true },
 
     -- DMR kits
-    wpn_fps_upg_ass_m4_b_beowulf = { concealment = -4, damage = 50, recoil = -10, spread = 4, total_ammo_mod = -12, value = 1 },
-    wpn_fps_upg_ass_ak_b_zastava = { concealment = -4, damage = 49, coil = -3, spread = 2, total_ammo_mod = -12, value = 1 },
-    wpn_fps_ass_g3_b_sniper = { concealment = -2, damage = 50, extra_ammo = -10, recoil = -1, spread = 2, total_ammo_mod = -8, value = 2 },
+    wpn_fps_upg_ass_m4_b_beowulf = { concealment = -4, damage = 50, recoil = -10, spread = 4, value = 1 },
+    wpn_fps_upg_ass_ak_b_zastava = { concealment = -4, damage = 49, coil = -3, spread = 2, value = 1 },
+    wpn_fps_ass_g3_b_sniper = { concealment = -2, damage = 50, extra_ammo = -10, recoil = -1, spread = 2, value = 2 },
     wpn_fps_ass_shak12_body_vks = { damage = 49, coil = -3, spread = 2, total_ammo_mod = -12, value = 1 },
-    wpn_fps_ass_famas_b_sniper = { concealment = -4, damage = 51, recoil = -10, spread = 4, total_ammo_mod = -12, value = 1 },
-    wpn_fps_ass_vhs_b_sniper = { concealment = -4, damage = 51, recoil = -10, spread = 4, total_ammo_mod = -12, value = 1 },
-    wpn_fps_ass_galil_fg_sniper = { concealment = -4, damage = 43, recoil = -10, spread = 4, total_ammo_mod = -12, value = 1 },
+    wpn_fps_ass_famas_b_sniper = { concealment = -4, damage = 51, recoil = -10, spread = 4, value = 1 },
+    wpn_fps_ass_vhs_b_sniper = { concealment = -4, damage = 51, recoil = -10, spread = 4, value = 1 },
+    wpn_fps_ass_galil_fg_sniper = { concealment = -4, damage = 43, recoil = -10, spread = 4, value = 1 },
     wpn_fps_smg_mp5_m_straight = { concealment = -1, damage = 8, recoil = -5, value = 1 },
 
     -- Short barrels
-    wpn_fps_ass_g3_b_short = { concealment = 4, damage = -8, recoil = 5, spread = -4, total_ammo_mod = 4, value = 2 },
-    wpn_fps_lmg_m134_barrel_short = { concealment = 3, recoil = 3, spread = -3, value = 1 },
+    wpn_fps_ass_g3_b_short = { concealment = 4, damage = -8, recoil = 5, spread = -4, value = 2 },
+    wpn_fps_lmg_m134_barrel_short = { concealment = 3, extra_ammo = -250, recoil = 3, spread = -3, value = 1, desc = true },
     wpn_fps_ass_galil_fg_mar = { concealment = 4, damage = -8, recoil = 2, spread = -4, value = 2 },
     wpn_fps_ass_famas_b_short = { concealment = 2, damage = -6, recoil = 2, spread = -4, value = 2 },
     wpn_fps_ass_scar_b_short = { concealment = 2, damage = -26, recoil = 2, spread = -4, value = 2 },
@@ -270,9 +317,9 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_snp_scout_s_pads_one = { concealment = 1, recoil = -1, spread = -1 },
 
     -- Exclusive sets
-    wpn_fps_snp_victor_sbr_kit = { concealment = 1, damage = -41, recoil = 8, spread = -4, extra_mags = 1, value = 1 },
-    wpn_fps_m4_upg_fg_mk12 = { concealment = -5, damage = 10, alert_size = 12, recoil = -5, spread = -5, extra_mags = -1, suppression = 15, value = 4 },
-    wpn_fps_pis_g17_ck = { concealment = -2, damage = 34, suppression = -2, value = 1 },
-    wpn_fps_pis_deagle_ck = { concealment = -3, damage = 40, recoil = -4, spread = -2, suppression = -2, value = 1 },
+    wpn_fps_snp_victor_sbr_kit = { concealment = 1, damage = -41, recoil = 8, spread = -4, extra_mags = 1, value = 1, desc = true },
+    wpn_fps_m4_upg_fg_mk12 = { concealment = -5, damage = 10, alert_size = 12, recoil = -5, spread = -5, extra_mags = -1, suppression = 15, value = 4, desc = true },
+    wpn_fps_pis_g17_ck = { concealment = -2, damage = 34, suppression = -2, value = 1, desc = true },
+    wpn_fps_pis_deagle_ck = { concealment = -3, damage = 40, recoil = -4, spread = -2, suppression = -2, value = 1, desc = true },
   }
 }

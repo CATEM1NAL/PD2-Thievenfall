@@ -58,12 +58,12 @@ Hooks:OverrideFunction(NewRaycastWeaponBase, "replenish", function(self)
   self:set_ammo_total(ammo_max)
   self:set_ammo_remaining_in_clip(ammo_max_per_clip)
 
-  -- Fill all mags
-  for i = 1, reserve_magazines do SetMagazineAmmo(self, i, ammo_max_per_clip) end
-
   self._ammo_pickup = tweak_data.weapon[self._name_id].AMMO_PICKUP
 
   if self._assembly_complete then
+    -- Fill all mags
+    for i = 1, reserve_magazines do SetMagazineAmmo(self, i, ammo_max_per_clip) end
+
     for _, gadget in ipairs(self:get_all_override_weapon_gadgets()) do
       if gadget and gadget.replenish then
         gadget:replenish()

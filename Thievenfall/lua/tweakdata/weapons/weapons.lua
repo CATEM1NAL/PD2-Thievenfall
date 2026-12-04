@@ -99,8 +99,8 @@ local function ModifyStats(self, WeaponClassName, WeaponClassData)
     local Akimbo = self["x_" .. Weapon]
 
     -- Global changes to account for index tweaks
-    self[Weapon].stats.extra_ammo = self[Weapon].stats.extra_ammo + 50
-    if Akimbo then Akimbo.stats.extra_ammo = Akimbo.stats.extra_ammo + 50 end
+    self[Weapon].stats.extra_ammo = self[Weapon].stats.extra_ammo + 450
+    if Akimbo then Akimbo.stats.extra_ammo = Akimbo.stats.extra_ammo + 450 end
 
     self[Weapon].stats.reload = self[Weapon].stats.reload + 10
     if Akimbo then Akimbo.stats.reload = Akimbo.stats.reload + 10 end
@@ -216,7 +216,7 @@ Hooks:PostHook(WeaponTweakData, "init", "CrimDusk_WeaponTweakInit", function(sel
   for i = -10, 20 do table.insert(self.stats.reload, i / 10) end
 
   self.stats.extra_ammo = {}
-  for i = -100, 100 do table.insert(self.stats.extra_ammo, i) end
+  for i = -500, 100 do table.insert(self.stats.extra_ammo, i) end
 
   self.stats.spread = {}
   for i = 0, 25 do table.insert(self.stats.spread, 3 - (i * 0.1)) end

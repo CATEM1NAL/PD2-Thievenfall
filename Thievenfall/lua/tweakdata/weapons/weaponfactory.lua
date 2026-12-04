@@ -11,6 +11,11 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
     self.parts[Part].stats.spread_moving = StatTable.spread
     if not StatTable.zoom then self.parts[Part].stats.zoom = OriginalZoom end
     if not StatTable.gadget_zoom then self.parts[Part].stats.gadget_zoom = GadgetZoom end
+
+    if StatTable.desc then
+      self.parts[Part].has_description = true
+      self.parts[Part].desc_id = self.parts[Part].name_id .. "_desc"
+    end
   end
 
   for Part, StatTable in pairs(Global.CrimDusk.weapon_parts.custom_stats) do self.parts[Part].custom_stats = StatTable end
@@ -33,7 +38,6 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
 
   -- M16 DMR kit
   self.wpn_fps_ass_m16.override.wpn_fps_upg_ass_m4_b_beowulf.stats.damage = 51
-  self.wpn_fps_ass_m16.override.wpn_fps_upg_ass_m4_b_beowulf.stats.total_ammo_mod = -8
   self.wpn_fps_ass_m16.override.wpn_fps_upg_ass_m4_b_beowulf.custom_stats = { fire_rate_multiplier = 0.667, ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5 }
 
   -- Sting grenades
@@ -109,15 +113,19 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
 
   --table.insert(self.parts.wpn_fps_m4_upg_fg_mk12.adds, "wpn_fps_m4_upg_fg_mk12_bipod_dummy")
 
-  -- Descriptions
-  self.parts.wpn_fps_m4_upg_fg_mk12.has_description = true
-  self.parts.wpn_fps_m4_upg_fg_mk12.desc_id = "bm_wp_m4_upg_fg_mk12_desc"
+  -- Temporary totalammo fix (TO BE REMOVED LATER)
+  for DataName, data in pairs(self) do
+    if data.override then
+      for _, mod in pairs(data.override) do
+        if mod.stats and mod.stats.total_ammo_mod then mod.stats.total_ammo_mod = 0 end
+      end
 
-  self.parts.wpn_fps_pis_g17_ck.has_description = true
-  self.parts.wpn_fps_pis_g17_ck.desc_id = "bm_wp_g17_ck_desc"
-
-  self.parts.wpn_fps_pis_deagle_ck.has_description = true
-  self.parts.wpn_fps_pis_deagle_ck.desc_id = "bm_wp_deagle_conversionkit_desc"
+    elseif DataName == "parts" then
+      for _, mod in pairs(data) do
+        if mod.stats and mod.stats.total_ammo_mod then mod.stats.total_ammo_mod = nil end
+      end
+    end
+  end
 
   --[[ for index, mod in ipairs(self.wpn_fps_ass_contraband.default_blueprint) do
     if mod == "wpn_fps_ass_contraband_gl_m203" then table.remove(self.wpn_fps_ass_contraband.default_blueprint, index) break end

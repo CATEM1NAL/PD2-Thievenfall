@@ -35,7 +35,7 @@ Global.CrimDusk.weapons.classes = {
     asval = { dmg = "low", mag = 20, magdump = true },
     vhs = { dmg = "low" },
     komodo = { dmg = "low", magdump = true },
-    m16 = { dmg = "low", mag = 20, reload = 20 },
+    m16 = { dmg = "low", mag = 20, reload = 20, magdump = true },
     tkb = { dmg = "low", nummags = 2, chamber = 3 },
     l85a2 = { dmg = "low" },
     hajk = { dmg = "low", magdump = true },
@@ -295,14 +295,14 @@ Global.CrimDusk.weapons.spread = {
     standing = 4, crouching = 3, steelsight = 1.2,
     moving_standing = 4, moving_crouching = 3, moving_steelsight = 1
   },
-  special = { -- All special weapons use this. May be too broad of a category?
+  special = { -- All special weapons use this. May be too broad?
     standing = 1, crouching = 1, steelsight = 1.25,
     moving_standing = 2, moving_crouching = 2, moving_steelsight = 1
   }
 }
 
-Global.CrimDusk.weapons.magazines = {
-  rifles = 4, shotguns = 3, lmgs = 2, snipers = 3, pistols = 3, revolvers = 2, smgs = 4, special = 2
+Global.CrimDusk.weapons.magazines = { -- reserve + loaded in gun
+  rifles = 4, shotguns = 3, lmgs = 2, snipers = 3, pistols = 3, revolvers = 2, smgs = 5, special = 2
 }
 
 Global.CrimDusk.weapons.pickup = {
@@ -335,44 +335,60 @@ Global.CrimDusk.weapons.projectile_damage = {
 
   -- frags
   frag = Grenade, dynamite = Grenade, dada_com = Grenade, frag_com = Grenade * 0.25, sticky_grenade = Grenade,
+
   -- special grenades
   wpn_gre_electric = ShockLauncher * 2.5, poison_gas_grenade = 0, molotov = 0, fir_com = 0,
+
   -- thrown
   wpn_prj_four = 10, wpn_prj_ace = 0.2, wpn_prj_jav = 150, wpn_prj_hur = 50, wpn_prj_target = 50, xmas_snowball = 15,
+
 
   -- frag launchers
   launcher_frag = HighLauncher, launcher_frag_slap = HighLauncher,
   launcher_frag_m32 = HighLauncher, launcher_frag_china = LowLauncher, launcher_frag_arbiter = LowLauncher, launcher_frag_ms3gl = LowLauncher,
+
   -- incendiary launchers
   launcher_incendiary = 0, launcher_incendiary_slap = 0,
   launcher_incendiary_m32 = 0, launcher_incendiary_china = 0, launcher_incendiary_arbiter = 0, launcher_incendiary_ms3gl = 0,
+
   -- shock launchers
   launcher_electric = ShockLauncher, launcher_electric_slap = ShockLauncher,
   launcher_electric_m32 = ShockLauncher, launcher_electric_china = ShockLauncher, launcher_electric_arbiter = ShockLauncher, launcher_electric_ms3gl = ShockLauncher,
+
   -- poison launchers
   launcher_poison = 0, launcher_poison_gre_m79 = 0, launcher_poison_slap = 0,
   launcher_poison_m32 = 0, launcher_poison_china = 0, launcher_poison_arbiter = 0, launcher_poison_ms3gl_conversion = 0,
 
+
   -- frag underbarrels
   launcher_m203 = HighLauncher, underbarrel_m203_groza = HighLauncher,
+
   -- shock underbarrels
   underbarrel_electric = ShockLauncher, underbarrel_electric_groza = ShockLauncher,
+
   -- poison underbarrels
   launcher_poison_contraband = 0, launcher_poison_groza = 0,
 
+
   -- standard bows
   west_arrow = Bow, long_arrow = Bow * 2, elastic_arrow = Bow * 2,
+
   -- explosive bows
   west_arrow_exp = BowExp, long_arrow_exp = BowExp * 2, elastic_arrow_exp = BowExp * 2,
+
   -- poison bows
   bow_poison_arrow = BowPoison, long_poison_arrow = BowPoison * 2, elastic_arrow_poison = BowPoison * 2,
 
+
   -- standard crossbows
   crossbow_arrow = Crossbow, frankish_arrow = Grenade, arblast_arrow = 200, ecp_arrow = Crossbow,
+
   -- explosive crossbows
   crossbow_arrow_exp = CrossbowExp, frankish_arrow_exp = Grenade * 1.5, arblast_arrow_exp = 300, ecp_arrow_exp = CrossbowExp,
+
   -- poison crossbows
   crossbow_poison_arrow = CrossbowPoison, frankish_poison_arrow = Grenade * 0.75, arblast_poison_arrow = 100, ecp_arrow_poison = CrossbowPoison,
+
 
   -- other
   launcher_rocket = 150, rocket_ray_frag = 37.5

@@ -1,6 +1,7 @@
 local FileIdent = "SafehouseTweakData"
 
 Hooks:PostHook(CustomSafehouseTweakData, "_init_map", "CrimDusk_InitSafehouseMap", function(self)
+    --self.prices.weapon_mod = 0
   local perma = CrimDusk.IsPermadeath()
   for floor, _ in ipairs(self.map.floors) do
     for i = #self.map.floors[floor].rooms, 1, -1 do

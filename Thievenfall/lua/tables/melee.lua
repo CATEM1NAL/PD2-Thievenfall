@@ -36,7 +36,7 @@ Global.CrimDusk.melee.classes = {
     whiskey = {},
     tenderizer = {},
     brass_knuckles = {},
-    boxing_gloves = {},
+    boxing_gloves = { equip = 0.1, rep = 0.4 },
     happy = { rep = 0.4 }
   },
 
