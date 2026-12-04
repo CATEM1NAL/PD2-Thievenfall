@@ -188,6 +188,8 @@ heist_cd_watchdogs1_wrapper: "Truck Load"
 heist_cd_watchdogs2_wrapper: "Boat Load"
 heist_cd_bigoil: "Engine Problem"
 heist_cd_rats: "Cook Off"
+heist_cd_goat1: "This Was Not The Deal"
+heist_cd_goat2: "Dirty Work"
 
 heist_skm_mallcrasher_crimenet: "Who wants to go shopping?"
 
@@ -307,7 +309,7 @@ bm_w_x_g22c: "Akimbo Chimano Custom"
 
 bm_w_c96: "Übertöten M1916" # Written on the gun.
 bm_w_x_c96: "Akimbo Übertöten M1916"
-# DLC site says it's made by Schnauser instead, and in the same paragraph says it loads Mauser rounds.
+# DLC site says it's made by Schnauser, and in the same paragraph says it loads Mauser rounds.
 # Seems like a glaring mistake and implies to me that whoever wrote the site didn't put much thought into it,
 # so I'm going to take the text on the actual model itself as proof of intent.
 
@@ -331,7 +333,7 @@ bm_w_hs2000: "HS Firearms LEO-40" # Written on the gun
 bm_w_x_hs2000: "Akimbo HS Firearms LEO-40"
 bm_w_glock_18c: "Chimano 18C" # Written on the gun
 bm_w_x_g18c: "Akimbo Chimano 18C"
-bm_w_beer: "Bernetti Automatico" # Written on the gun in Italian
+bm_w_beer: "Bernetti Automatico" # Written on the gun (in Italian)
 bm_w_x_beer: "Akimbo Bernetti Automatico"
 bm_w_czech: "Czech Sport II" # Written on the gun
 bm_w_x_czech: "Akimbo Czech Sport II"
@@ -343,14 +345,14 @@ bm_w_pmm: "Izhma Strix"
 bm_w_x_pmm: "Akimbo Izhma Strix"
 bm_w_welrod: "Pipette Mk.2"
 bm_w_peacemaker: "Peacemaker .45"
-bm_w_mateba: "Matever 2105M" # Gun is Mateba 2006M, can't find meaning of 2006M. 2105 is the release date of Alesso (05/21/15)
+bm_w_mateba: "Matever 2105M" # Gun is Mateba 2006M. 2105 is the release date of Alesso (05/21/15)
 bm_w_x_2006m: "Akimbo Matever 2105M"
 bm_w_deagle: "IMI Deagle .357"
 bm_w_x_deagle: "Akimbo IMI Deagle .357"
 
 bm_w_m45: "Swedish K"
 bm_w_x_m45: "Akimbo Swedish K"
-bm_w_mp7: "SG Compact-7" # More in-line with the MP5, matches with PAYDAY 3
+bm_w_mp7: "SG Compact-7" # More in-line with the MP5, matches PAYDAY 3
 bm_w_x_mp7: "Akimbo SG Compact-7"
 bm_w_mac10: "Ingrid Mark-11"
 bm_w_x_mac10: "Akimbo Ingrid Mark-11"
@@ -417,7 +419,7 @@ bm_w_scar: "Union Eagle Mk17"
 bm_w_corgi: "Union G2000"
 bm_w_shak12: "Ketchnov ASh-12" # written on the gun in Russian
 bm_w_ak74: "Izhma AK-74"
-bm_w_m4: "Crosskill Tactical Mk 4" # it's what it says on the gun idk man
+bm_w_m4: "Crosskill Tactical Mk 4" # what it says on the gun idk man
 bm_w_aug: "Stefan UAR"
 bm_w_groza: "Ketchnov Bull-1"
 bm_w_sub2000: "Lion LGL15" # say it with me, written on the gun
@@ -531,7 +533,7 @@ bm_w_arbiter: "SG Arbiter"
 # Giovanni = Benelli
 # Bergentrückung = B&T
 # HIC = Cobray
-# Crosskill = Colt but they just kinda show up in random places, so eh
+# Crosskill = Colt (but they just kinda show up in random places, so eh)
 # Variable Design = Standard Manufacturing
 # AA = MPS
 
@@ -572,6 +574,9 @@ bm_wp_victor_sbr_desc: "Burst-fire conversion kit."
 bm_wp_m4_upg_fg_mk12_desc: "LSW conversion kit."
 bm_wp_g17_ck_desc: "5.7x28mm conversion kit. Penetrates body armor."
 bm_wp_deagle_conversionkit_desc: ".50AE conversion kit. Penetrates enemies."
+
+bm_wp_m134_barrel_short_desc: "Reduces movement speed penalty."
+bm_wp_m134_body_upper_light_desc: "Reduces movement speed penalty."
 
 # Deployables
 bm_equipment_ammo_bag_desc: "Contains enough ammo to fully refill one weapon and half of another weapon. Can be upgraded with Enforcer skills."
