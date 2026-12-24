@@ -263,6 +263,7 @@ bm_w_desertfox_desc: "Penetrates enemies, body armor, & shields."
 bm_w_r93_desc: "Penetrates enemies, body armor, & shields."
 bm_w_mosin_desc: "Penetrates enemies, body armor, & shields."
 bm_w_contender_desc: "Penetrates enemies, body armor, & shields."
+bm_w_perry_desc: "Penetrates enemies, body armor, & shields."
 
 # Full AP
 bm_w_awp_desc: "Penetrates all surfaces."
@@ -489,6 +490,7 @@ bm_w_mosin: "Three-Line Nagant"
 bm_w_m95: "Thanatos M95"
 bm_w_sbl: "Bernetti Rangehitter"
 bm_w_qbu88: "Káng Arms X8"
+bm_w_perry: "Lakner Texel 6"
 
 bm_w_m134: "Vulcan M135 Arges"
 bm_w_shuno: "XL556 Microgun"
@@ -725,20 +727,26 @@ bm_menu_disables_damage_to_hot: "Dopamine is disabled while wearing this armor!"
 
 # Throwables
 bm_wpn_prj_ace_desc: "When they said to always have an ace up your sleeve, I don't think this is what they meant..."
-bm_grenade_fir_com_desc: "Spontaneously combusts, igniting everyone in the vicinity without leaving anything behind."
+bm_grenade_fir_com: "AN-M14 Incendiary Grenade"
+bm_grenade_fir_com_desc: "Ignites everyone within range upon detonation.\n\nTurns out spontaneous combustion is real, and this was the cause."
+bm_grenade_frag: "M79 Frag Grenade"
 bm_grenade_frag_desc: "For when you need to clear a room, and fast."
 bm_grenade_frag_com_desc: "Low power but big boom. Struggles against cops in heavier armor, so it's a good thing you have two of them."
+bm_concussion: "M84 Stun Grenade"
 bm_concussion_desc: "Stuns all enemies in range for several seconds.\n\nBREACH AND CLEAR!"
 bm_grenade_poison_gas_grenade_desc: "Emits a poisonous cloud that dissipates after 15 seconds.\n\nThere is no context in which using this thing could be justified..."
-bm_grenade_molotov_desc: "Creates a flaming pool at the point of impact that burns for 15 seconds.\n\nCheap and effective, just don't drink from the wrong bottle."
-bm_dynamite_desc: "Did you know that dynamite is remarkably stable? It won't detonate upon being shot, but it will still remove your legs all the same."
+bm_grenade_molotov_desc: "Creates a flaming pool at the point of impact that burns for 15 seconds.\n\nCheap and effective."
+bm_dynamite_desc: "Cannot be detonated by taking damage.\n\nA noble weapon - peace was never an option."
 bm_grenade_sticky_grenade_desc: "Sticks to surfaces, but takes longer to detonate.\n\nFirst used in modern warfare by some black ops ghosts who went beyond the call of duty."
 bm_grenade_electric: "X1 Pig Tickler"
 bm_grenade_electric_desc: "Stuns all enemies in range for several seconds.\n\nJiu Feng said this was a prototype he'd like to take to mass market. There's no way these will catch on, right?"
 bm_grenade_dada_com_desc: "For when you need to clear a room within a room."
+bm_grenade_no69: "No69 Impact Grenade"
+bm_grenade_no69_desc: "Detonates on impact."
 
 # Perk Consumables
 bm_ability_chico_injector_desc: "Press the throwable key to activate. While active, 25% of all damage taken is converted into healing. This effect lasts 6 seconds."
+bm_grenade_smoke_screen_grenade: "M18 Smoke Grenade"
 bm_grenade_smoke_screen_grenade_desc: "Grants +50 dodge to all crewmates standing inside the cloud, and decreases enemy accuracy by 50% if they enter it. Lasts 10 seconds."
 bm_grenade_tag_team_desc: "Press the throwable key while looking at an ally to activate. When you or the tagged ally get a kill, you restore 2 health and the tagged ally restores 1. This effect lasts 12 seconds, but is extended by 1 second per kill."
 bm_grenade_pocket_ecm_jammer_desc: "Press the throwable key to activate. During stealth this will jam phone calls for 6 seconds. In loud it will instead activate feedback, potentially stunning enemies within 10m.\n\nECM skills also apply to the Pocket ECM."
@@ -833,7 +841,7 @@ menu_single_shot_ammo_return_beta_desc: "$lv1;While using a single-fire weapon, 
 
 menu_speedy_reload_beta_desc: "$lv1;Headshot kills with single-fire weapons increase your reload speed by ##100%## for ##4## seconds."
 
-menu_sniper_graze_damage_desc: "$lv1;Headshots with a precision rifle deal ##50%## damage to all enemies within ##1m## of the bullet's trajectory.\n\n$lv2;Damage is now ##100%##, but the radius is reduced to ##50cm##."
+menu_sniper_graze_damage_desc: "$lv1;Headshot kills with single-fire weapons deal ##50%## damage to all enemies within ##1m## of the bullet's trajectory.\n\n$lv2;Damage is increased to ##100%##, but the radius is reduced to ##50cm##."
 
 menu_long_shot: "Long Shot"
 menu_long_shot_desc: "$lv1;Marked enemies further than ##10m## away take ##50%## more damage."
@@ -922,12 +930,12 @@ menu_toolkit: "Toolkit"
 menu_toolkit_desc: "$lv1;You repair broken drills and saws ##25%## faster."
 
 menu_silent_drilling: "Silent Drilling"
-menu_silent_drilling_desc: "$lv1;Guards will only move to investigate drills or saws that you placed or upgraded within ##10m##.\n\n$lv2;Guards will not move to investigate drills or saws that you placed or upgraded."
+menu_silent_drilling_desc: "$lv1;Guards will only move to investigate your drills and saws when they are within ##10m##.\n\n$lv2;Guards will never move to investigate your drills and saws."
 
 menu_drill_restart: "Repair System"
-menu_drill_restart_desc: "$lv1;Drills or saws that you placed or upgraded have a ##50%## chance to automatically restart ##5## to ##15## seconds after breaking.\n\n$lv2;Drills or saws that you placed or upgraded will always restart ##5## to ##15## seconds after breaking."
+menu_drill_restart_desc: "$lv1;Your drills and saws have a ##50%## chance to automatically restart ##5## to ##15## seconds after breaking.\n\n$lv2;Your drills and saws will always restart ##5## to ##15## seconds after breaking."
 
-menu_drill_expert_beta_desc: "$lv1;Drills or saws that you placed or upgraded finish ##15%## faster.\n\n$lv2;Drills or saws that you placed or upgraded finish ##30%## faster."
+menu_drill_expert_beta_desc: "$lv1;Your drills and saws finish ##15%## faster.\n\n$lv2;Your drills and saws finish ##30%## faster."
 
 menu_trip_mine_damage: "Fragmentation"
 menu_trip_mine_damage_desc: "$lv1;Your trip mines deal enough damage to kill ##heavies## and ##cloakers##.\n\n$lv2;Your trip mines deal enough damage to kill ##Winters shields##."

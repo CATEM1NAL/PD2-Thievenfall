@@ -1,6 +1,6 @@
 <mod name="Thievenfall" global_key="thievenfall" author="C@:\\EM1NAL\\" color="Color(0.734375,0.4921875,0.73828125)" image="dawn">
   <!-- Auto update from latest GitHub release -->
-  <AssetUpdates version="0.14.6" id="CATEM1NAL/PD2-Thievenfall" provider="github" release="true"/>
+  <AssetUpdates version="0.14.7" id="CATEM1NAL/PD2-Thievenfall" provider="github" release="true"/>
 
   <AddFiles directory="assets">
     <png path="dawn"/> <!-- mod icon -->
@@ -28,7 +28,6 @@
     <hooks directory="lua"> <!-- root/lua/ -->
       <hook source_file="lib/network/base/basenetworksession" file="peer_sync.lua"/>
       <hook source_file="lib/network/base/networkpeer" file="no_cheater_tag.lua"/>
-      <hook source_file="lib/player_actions/skills/playeractionshockandawe" file="lock_n_load.lua"/>
 
       <hooks directory="tweakdata"> <!-- root/lua/tweakdata/ -->
         <hook source_file="lib/setups/setup" file="tweakdata.lua"/>
@@ -125,6 +124,11 @@
         <hook source_file="lib/states/victorystate" file="victory.lua"/>
         <hook source_file="lib/states/gameoverstate" file="gameover.lua"/>
         <hook source_file="lib/states/ingameaccesscamera" file="camera.lua"/>
+      </hooks>
+
+      <hooks directory="skills"> <!-- root/lua/skills/ -->
+        <hook source_file="lib/player_actions/skills/playeractionshockandawe" file="lock_n_load.lua"/>
+        <hook source_file="lib/managers/player/snipergrazedamage" file="graze.lua"/>
       </hooks>
 
       <hooks directory="units"> <!-- root/lua/units/ -->
