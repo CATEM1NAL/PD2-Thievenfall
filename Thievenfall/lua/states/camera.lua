@@ -73,7 +73,7 @@ Hooks:OverrideFunction(IngameAccessCamera, "update", function(self, t, dt)
 
         -- Apply mark to all characters that AREN'T teammates or converts, because otherwise we're gonna have issues
         local CharTweakData = unit:base()._tweak_table and tweak_data.character[unit:base()._tweak_table]
-        local Markable = not unit:brain():converted() and CharTweakData and CharTweakData.access ~= "teamAI1" and CharTweakData.access ~= "teamAI4"
+        local Markable = unit:brain() and not unit:brain():converted() and CharTweakData and CharTweakData.access ~= "teamAI1" and CharTweakData.access ~= "teamAI4"
         if CamNotDestroyed and Markable then managers.game_play_central:auto_highlight_enemy(unit, true) end
       end
     end

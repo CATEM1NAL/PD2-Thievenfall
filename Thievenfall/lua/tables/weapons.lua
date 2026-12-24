@@ -122,6 +122,7 @@ Global.CrimDusk.weapons.classes = {
 
     r93 = { dmg = "high", ap = "shields" },
     model70 = { dmg = "high", ap = "shields" },
+    perry = { dmg = "high", ap = "shields" },
     desertfox = { dmg = "high", ap = "shields" },
     mosin = { dmg = "high", ap = "shields" },
     contender = { dmg = "high", ap = "shields", chamber = 0 },
@@ -334,7 +335,7 @@ local CrossbowExp = Crossbow * 1.5
 Global.CrimDusk.weapons.projectile_damage = {
 
   -- frags
-  frag = Grenade, dynamite = Grenade, dada_com = Grenade, frag_com = Grenade * 0.25, sticky_grenade = Grenade,
+  frag = Grenade, dynamite = Grenade, dada_com = Grenade, frag_com = Grenade * 0.25, sticky_grenade = Grenade, no69 = Grenade,
 
   -- special grenades
   wpn_gre_electric = ShockLauncher * 2.5, poison_gas_grenade = 0, molotov = 0, fir_com = 0,
@@ -398,7 +399,7 @@ Global.CrimDusk.weapons.projectile_damage = {
 Global.CrimDusk.weapons.throwables = {
   [12] = { xmas_snowball = 2 },
   [30] = { laser_watch = 8, wpn_gre_electric = 1, concussion = 2, fir_com = 2, chico_injector = 1, frag_com = 2 },
-  [45] = { frag = 1, dada_com = 1, copr_ability = 1, pocket_ecm_jammer = 1 },
+  [45] = { frag = 1, dada_com = 1, no69 = 2, copr_ability = 1, pocket_ecm_jammer = 1 },
   [60] = { sticky_grenade = 1, dynamite = 1, tag_team = 1 },
   [75] = { molotov = 1, poison_gas_grenade = 1, smoke_screen_grenade = 1 }
 }

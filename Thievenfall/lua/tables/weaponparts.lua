@@ -205,6 +205,7 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_upg_o_dardar = attachments.no_zoom,
     wpn_fps_upg_contender_o_ironsight = attachments.iron_sight,
     wpn_fps_snp_scout_o_iron_up = attachments.iron_sight,
+    wpn_fps_snp_perry_iron_sight = attachments.iron_sight,
 
     -- Pistol sights
     wpn_fps_upg_o_rmr = { concealment = -1, recoil = 1, value = 6 },
@@ -307,6 +308,7 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_upg_ns_ass_pbs1 = attachments.suppressor_large,
     wpn_fps_snp_siltstone_b_silenced = attachments.suppressor_large,
     wpn_fps_smg_mp7_b_suppressed = attachments.suppressor_large,
+    wpn_fps_snp_perry_barrel_short_supp = attachments.suppressor_large,
 
     -- Custom suppressors
     wpn_fps_upg_ns_ass_filter = { concealment = -3, alert_size = 6, damage = -3, suppression = 5, value = 2 },
