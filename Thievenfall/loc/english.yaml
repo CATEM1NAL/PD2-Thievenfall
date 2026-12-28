@@ -237,7 +237,7 @@ bm_w_wa2000_desc: "Penetrates enemies."
 bm_w_siltstone_desc: "Penetrates enemies."
 bm_w_victor_desc: "Penetrates enemies."
 bm_w_ching_desc: "Penetrates enemies."
-bm_w_m134_desc: "Penetrates enemies."
+bm_w_m134_desc: "Penetrates enemies.\nRequires ammo bags to refill."
 
 # Basic AP
 bm_w_lemming_desc: "Penetrates enemies & body armor."
@@ -268,6 +268,22 @@ bm_w_perry_desc: "Penetrates enemies, body armor, & shields."
 # Full AP
 bm_w_awp_desc: "Penetrates all surfaces."
 bm_w_m95_desc: "Penetrates all surfaces."
+
+# No pickup
+bm_w_shuno_desc: "Requires ammo bags to refill."
+bm_w_rpg7_desc: "Requires ammo bags to refill."
+bm_w_ray_desc: "Requires ammo bags to refill."
+bm_w_flamethrower_mk2_desc: "Requires ammo bags to refill."
+bm_w_system_desc: "Requires ammo bags to refill."
+bm_w_money_desc: "Requires ammo bags to refill."
+bm_w_china_desc: "Requires ammo bags to refill."
+bm_w_ms3gl_desc: "Requires ammo bags to refill."
+bm_w_arbiter_desc: "Requires ammo bags to refill."
+bm_w_gre_m79_desc: "Requires ammo bags to refill."
+bm_w_slap_desc: "Requires ammo bags to refill."
+bm_w_m32_desc: "Requires ammo bags to refill."
+bm_w_flun_desc: "Requires ammo bags to refill."
+bm_w_dart_desc: "Requires ammo bags to refill."
 
 # Integral suppressors
 bm_w_maxim9_desc: "Weapon is integrally suppressed."
