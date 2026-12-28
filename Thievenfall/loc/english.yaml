@@ -273,9 +273,15 @@ bm_w_m95_desc: "Penetrates all surfaces."
 bm_w_maxim9_desc: "Weapon is integrally suppressed."
 bm_w_asval_desc: "Weapon is integrally suppressed."
 
+# Burst fire
+bm_w_ksg_desc: "Fires in two round bursts."
+bm_w_beer_desc: "Fires in three round bursts."
+bm_w_x_beer_desc: "Fires in three round bursts."
+bm_w_famas_desc: "Fires in three round bursts."
+bm_w_ms3gl_desc: "Fires in three round bursts."
+
 # Special
 bm_w_bessy_desc: "Penetrates enemies & insta-kills specials."
-bm_w_ksg_desc: "Fires in two round bursts."
 bm_w_huntsman_desc: "Fires both barrels at once."
 
 # Weapon names
@@ -441,7 +447,7 @@ bm_w_m16: "Crosskill Maverick-16" # CS1.6 - CS:S
 bm_w_contraband: "SG 'Friend' 417D"
 bm_w_fal: "Union Falcon"
 bm_w_hailstorm: "FTI Hailstorm R-033"
-bm_w_tkb: "Rodion TKB-59"
+bm_w_tkb: "Rodion 3B-59"
 bm_w_g3: "SG Gewehr 3"
 bm_w_ching: "Moonbase Armory Galant"
 bm_w_hajk: "Czech 805B"
@@ -464,7 +470,7 @@ bm_w_aa12: "AA Stakeout-12"
 bm_w_bleckert: "Karussell Revolving"
 
 bm_w_rpk: "Izhma RPK"
-bm_w_par: "Kulspruta 58"
+bm_w_par: "Kulspruta 58B"
 bm_w_m60: "M60"
 bm_w_hk51b: "SG 51D"
 bm_w_kacchainsaw: "KAC Stoner-8" # Back of the gun just straight up says Knights Armament lmao.
@@ -755,7 +761,8 @@ bm_grenade_damage_control_desc: "Press the throwable key to negate stacked damag
 
 # Black Market
 bm_menu_stamina: "Recovery Time"
-bm_menu_totalammo: "UNUSED; WIP!"
+bm_menu_magazine: "Magazine Size"
+bm_menu_totalammo: "Magazines"
 menu_bm_total_cost: ""
 
 # Infamy
@@ -960,7 +967,7 @@ menu_heavy_impact_beta_desc: "$lv1;Bullets have a ##10%## chance to stagger enem
 
 menu_fire_control_beta_desc: "$lv1;Hipfire accuracy increased by ##12##."
 
-menu_shock_and_awe_beta_desc: "$lv1;Killing ##3## enemies with a full-auto weapon will increase your reload speed by up to ##100%##. This bonus is reduced by ##4%## for each bullet above ##5## currently in your magazine, and is lost if you change weapon."
+menu_shock_and_awe_beta_desc: "$lv1;Killing ##3## enemies with a full-auto weapon will increase the speed of your next reload by up to ##100%##. This bonus is reduced by ##4%## for each bullet above ##5## currently in your magazine, down to ##0%## at ##30## bullets. Changing weapon removes this bonus."
 
 menu_body_expertise_beta_desc: "$lv1;Body shots apply ##50%## of the headshot damage bonus.\n\n$lv2;Body shots apply ##100%## of the headshot damage bonus."
 
@@ -1032,7 +1039,7 @@ menu_inside_man_desc: "$lv1;You can buy additional assets.\n\n$lv2;You can buy a
 menu_chameleon_beta_desc: "$lv1;Standing still will mark the five closest people within ##10m##. After going loud, only specials will be marked.\n\n$lv2;Non-special enemies can be marked after going loud."
 
 menu_cam_loop: "Secure Loop"
-menu_cam_loop_desc: "$lv1;You can interact with a single camera to disable it for ##7.5## seconds.\n\n$lv2;Duration is extended to ##15## seconds.\n\n$lv3;You can disable cameras from ##50%## further away."
+menu_cam_loop_desc: "$lv1;You can interact with a single camera to disable it for ##7.5## seconds.\n\n$lv2;Duration is extended to ##15## seconds.\n\n$lv3;You can disable cameras from ##5m## away."
 
 menu_lockpick_speed: "Dexterity"
 menu_lockpick_speed_desc: "$lv1;Your lockpicking speed is doubled.\n\n$lv2;You can lockpick non-Titan safes."
@@ -1215,7 +1222,7 @@ menu_lmg_stability_desc: "$lv1;Stability increased by ##8## for all weapons.\n\n
 #menu_single_shot_acc_desc: "$lv1;Single fire weapons have their spread reduced by ##20%##."
 
 menu_reload_speed: "Magazine Funnel"
-menu_reload_speed_desc: "$lv1;All weapons reload ##25%## faster.\n\n$lv2;Reload speed is now ##50%## faster.\n\n$lv3;Reload speed is now ##100%## faster."
+menu_reload_speed_desc: "$lv1;All weapons reload ##50%## faster.\n\n$lv2;Reload speed is now ##100%## faster."
 
 menu_tinkerer: "Tinkerer"
 menu_tinkerer_desc: "$lv1;Weapons with attachments gain a ##10%## stability bonus.\n\n$lv2;Weapons with attachments gain a ##10%## accuracy bonus.\n\n$lv3;Weapons with attachments gain a ##25%## damage bonus."
@@ -1234,7 +1241,7 @@ menu_loud_and_proud: "Loud And Proud"
 menu_loud_and_proud_desc: "$lv1;Gain ##5%## more damage (up to ##25%##) for every ##7## points of detection risk above ##40##.\n\n$lv2;Gain ##10%## more damage (up to ##50%##) per ##7## points instead."
 
 menu_pager_snatch: "Pager Snatch"
-menu_pager_snatch_desc: "$lv1;Killing a guard with melee automatically answers their pager.\n\n$lv2;Melee kills now have a ##25%## chance of ignoring pagers.\n\n$lv3;Melee kills now have a ##50%## chance of ignoring pagers."
+menu_pager_snatch_desc: "$lv1;Killing a guard with melee automatically answers their pager.\n\n$lv2;Melee kills now have a ##25%## chance of ignoring pagers."
 
 menu_sharp_damage: "Vicious Warrior"
 menu_sharp_damage_desc: "$lv1;Damage and knockdown of ##sharp## melee weapons increased by ##100%##.\n\n$lv2;Damage and knockdown of ##sharp## melee weapons increased by ##200%##.\n\n$lv3;Damage and knockdown of ##sharp## melee weapons increased by ##300%##."
