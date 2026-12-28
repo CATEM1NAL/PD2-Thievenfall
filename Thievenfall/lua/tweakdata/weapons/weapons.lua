@@ -183,7 +183,8 @@ local function ModifyStats(self, WeaponClassName, WeaponClassData)
         elseif self[CrewNameConversion[Weapon]] then self[CrewNameConversion[Weapon]].CLIP_AMMO_MAX = Value end
 
         self[Weapon].CLIP_AMMO_MAX = Value
-        if Akimbo then Akimbo.CLIP_AMMO_MAX = Value * 2 end
+        if Akimbo then Akimbo.CLIP_AMMO_MAX = Value end
+        if Weapon == "sko12" then Akimbo.CLIP_AMMO_MAX = 10 end -- the one case where an akimbo has a different mag.
 
       elseif Stat == "reload" then -- Reload speed
         self[Weapon].stats.reload = Value
@@ -211,10 +212,15 @@ local function ModifyStats(self, WeaponClassName, WeaponClassData)
     end
 
     -- Stats derived from weapon class
+    if Akimbo and not Data.mag then Akimbo.CLIP_AMMO_MAX = Akimbo.CLIP_AMMO_MAX * 0.5 end
+
     local NumMagazines = Data.nummags or MaxMagazines[WeaponClassName]
     self[Weapon].NR_CLIPS_MAX = NumMagazines
     self[Weapon].AMMO_MAX = self[Weapon].CLIP_AMMO_MAX * NumMagazines
-    if Akimbo then Akimbo.AMMO_MAX = Akimbo.CLIP_AMMO_MAX * NumMagazines end
+    if Akimbo then
+      Akimbo.NR_CLIPS_MAX = math.max(NumMagazines - 1, 2)
+      Akimbo.AMMO_MAX = Akimbo.CLIP_AMMO_MAX * NumMagazines
+    end
     self[Weapon].spread = SpreadMults[WeaponClassName]
   end
 end
@@ -258,13 +264,12 @@ Hooks:PostHook(WeaponTweakData, "init", "CrimDusk_WeaponTweakInit", function(sel
   self.welrod.stats_modifiers = nil
   self.maxim9.do_shotgun_push = nil
   self.bessy.special_damage_multiplier = 60
-  self.huntsman.has_description = true
-  self.ksg.has_description = true
-  self.beer.has_description = true
-  self.x_beer.has_description = true
-  self.famas.has_description = true
-  self.ms3gl.has_description = true
   self.huntsman.burst = { fire_rate = 0 }
+
+  do local DescriptionWeapons = { "huntsman", "ksg", "beer", "x_beer", "famas", "ms3gl", "flamethrower_mk2", "system", "money", "ray", "rpg7",
+      "shuno", "china", "ms3gl", "arbiter", "gre_m79", "slap", "m32", "flun" }
+    for _, weapon in ipairs(DescriptionWeapons) do self[weapon].has_description = true end
+  end
 
   -- CAR-4 exclusive set
   self.new_m4.timers.deploy_bipod = 1

@@ -311,7 +311,7 @@ Hooks:PostHook(UpgradesTweakData, "init", "CrimDusk_InitUpgradeTweakData", funct
   self.weapon_movement_penalty.revolver = 0.95
   self.weapon_movement_penalty.smg = 0.95
   self.weapon_movement_penalty.dartgun = 0.95
-  self.weapon_movement_penalty.akimbo = 0.9
+  self.weapon_movement_penalty.akimbo = 0.85
   self.weapon_movement_penalty.shotgun = 0.9
   self.weapon_movement_penalty.assault_rifle = 0.85
   self.weapon_movement_penalty.bow = 0.85

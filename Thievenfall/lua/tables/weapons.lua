@@ -132,19 +132,19 @@ Global.CrimDusk.weapons.classes = {
 
   pistols = {
     glock_18c = { dmg = "auto", mag = 19, magdump = true },
-    x_g18c = { dmg = "auto", mag = 38, magdump = true },
+    x_g18c = { dmg = "auto", mag = 19, nummags = 3, magdump = true },
     czech = { dmg = "auto", mag = 19, magdump = true },
 
     stech = { dmg = "low" },
     beer = { dmg = "low", mode = "burst" },
     b92fs = { dmg = "low", mag = 15, magdump = true },
     glock_17 = { dmg = "low", mag = 19, magdump = true },
-    x_g17 = { dmg = "low", mag = 19 },
+    x_g17 = { dmg = "low", mag = 19, nummags = 3 },
     ppk = { dmg = "low", mag = 7, nummags = 5, magdump = true },
     legacy = { dmg = "low", magdump = true },
     shrew = { dmg = "low", mag = 7, nummags = 5 },
     g26 = { dmg = "low", mag = 12 },
-    jowi = { dmg = "low", mag = 24 }, -- Akimbo G26
+    jowi = { dmg = "low", mag = 12, nummags = 3 }, -- Akimbo G26
     holt = { dmg = "low" },
     maxim9 = { dmg = "low", magdump = true },
     pl14 = { dmg = "low", mag = 14, magdump = true },
@@ -154,7 +154,7 @@ Global.CrimDusk.weapons.classes = {
 
     p226 = { dmg = "med", mag = 10, magdump = true },
     colt_1911 = { dmg = "med", mag = 8, nummags = 5, magdump = true },
-    x_1911 = { dmg = "med", mag = 16, nummags = 5, magdump = true },
+    x_1911 = { dmg = "med", mag = 8, nummags = 4, magdump = true },
     m1911 = { dmg = "med", mag = 7, nummags = 5, magdump = true },
     c96 = { dmg = "med" },
     type54 = { dmg = "med", mag = 8, nummags = 5, magdump = true },
@@ -198,7 +198,7 @@ Global.CrimDusk.weapons.classes = {
     p90 = { dmg = "low", ap = "basic", nummags = 2 },
     vityaz = { dmg = "low" },
     new_mp5 = { dmg = "low" },
-    x_mp5 = { dmg = "low" },
+    x_mp5 = { dmg = "low", nummags = 3 },
     shepheard = { dmg = "low", nummags = 5 },
     uzi = { dmg = "low", chamber = 0, mag = 32 },
     m45 = { dmg = "low", chamber = 0, mag = 36 },
@@ -230,7 +230,7 @@ Global.CrimDusk.weapons.classes = {
     elastic = { dmgmult = 10, dmg = "bow", pickup = "none", nummags = 10, chamber = 0 },
 
     rpg7 = { dmg = "rpg", pickup = "none", nummags = 3, chamber = 0 },
-    ray = { dmgmult = 25, dmg = "rpg", pickup = "none", nummags = 1, chamber = 0 },
+    ray = { dmgmult = 25, dmg = "rpg", pickup = "none", chamber = 0 },
 
     shuno = { dmg = "mini", pickup = "none", chamber = 0 },
     m134 = { dmg = "mini", ap = "none", pickup = "none", chamber = 0 },

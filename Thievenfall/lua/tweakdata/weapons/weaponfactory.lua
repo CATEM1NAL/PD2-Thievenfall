@@ -22,9 +22,6 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
   for Part, StatTable in pairs(Global.CrimDusk.weapon_parts.custom_stats) do self.parts[Part].custom_stats = StatTable end
   for Part, PerkTable in pairs(Global.CrimDusk.weapon_parts.perks) do self.parts[Part].perks = PerkTable end
 
-  -- Overrides
-  self.wpn_fps_sho_x_basset.override.wpn_fps_sho_basset_m_extended.stats.extra_ammo = 10 -- Grimm/Izhma extended mag
-
   -- AK74 DMR kit
   self.wpn_fps_ass_74.override.wpn_fps_upg_ass_ak_b_zastava.stats.damage = 50
   self.wpn_fps_ass_74.override.wpn_fps_upg_ass_ak_b_zastava.custom_stats = { fire_rate_multiplier = 0.8, ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5 }
@@ -79,13 +76,33 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
   self.parts.wpn_fps_upg_a_piercing.stats.spread_moving = self.parts.wpn_fps_upg_a_piercing.stats.spread * 0.5
 
   -- Remove DLC buckshot
-  local shotguns = { "wpn_fps_shot_saiga", "wpn_fps_shot_r870", "wpn_fps_shot_huntsman", "wpn_fps_shot_serbu", "wpn_fps_sho_ben", "wpn_fps_sho_striker",
-    "wpn_fps_sho_ksg", "wpn_fps_pis_judge", "wpn_fps_sho_spas12", "wpn_fps_shot_b682", "wpn_fps_sho_aa12", "wpn_fps_sho_boot", "wpn_fps_shot_m37",
-    "wpn_fps_shot_m1897", "wpn_fps_sho_m590", "wpn_fps_sho_rota", "wpn_fps_sho_basset", "wpn_fps_sho_x_basset", "wpn_fps_pis_x_judge", "wpn_fps_sho_x_rota",
-    "wpn_fps_sho_coach", "wpn_fps_sho_ultima", "wpn_fps_sho_sko12", "wpn_fps_sho_x_sko12", "wpn_fps_sho_supernova", "wpn_fps_sho_bleckert" }
-  for _, weapon in ipairs(shotguns) do
-    for index, ammo in ipairs(self[weapon].uses_parts) do
-      if ammo == "wpn_fps_upg_a_custom" then table.remove(self[weapon].uses_parts, index) break end
+  do local shotguns = { "wpn_fps_shot_saiga", "wpn_fps_shot_r870", "wpn_fps_shot_huntsman", "wpn_fps_shot_serbu", "wpn_fps_sho_ben", "wpn_fps_sho_striker",
+      "wpn_fps_sho_ksg", "wpn_fps_pis_judge", "wpn_fps_sho_spas12", "wpn_fps_shot_b682", "wpn_fps_sho_aa12", "wpn_fps_sho_boot", "wpn_fps_shot_m37",
+      "wpn_fps_shot_m1897", "wpn_fps_sho_m590", "wpn_fps_sho_rota", "wpn_fps_sho_basset", "wpn_fps_sho_x_basset", "wpn_fps_pis_x_judge", "wpn_fps_sho_x_rota",
+      "wpn_fps_sho_coach", "wpn_fps_sho_ultima", "wpn_fps_sho_sko12", "wpn_fps_sho_x_sko12", "wpn_fps_sho_supernova", "wpn_fps_sho_bleckert" }
+    for _, weapon in ipairs(shotguns) do
+      for index, ammo in ipairs(self[weapon].uses_parts) do
+        if ammo == "wpn_fps_upg_a_custom" then table.remove(self[weapon].uses_parts, index) break end
+      end
+    end
+  end
+
+  -- Nuke akimbo mag overrides
+  do local akimbos = { "wpn_fps_jowi", "wpn_fps_x_1911", "wpn_fps_x_b92fs", "wpn_fps_x_deagle", "wpn_fps_pis_x_g17", "wpn_fps_pis_x_g22c", "wpn_fps_pis_x_p226",
+      "wpn_fps_pis_x_ppk", "wpn_fps_pis_x_usp", "wpn_fps_x_packrat", "wpn_fps_pis_x_rage", "wpn_fps_pis_x_pl14", "wpn_fps_pis_x_sparrow", "wpn_fps_pis_x_legacy",
+      "wpn_fps_pis_x_c96", "wpn_fps_pis_x_m1911", "wpn_fps_pis_x_type54", "wpn_fps_pis_x_maxim9", "wpn_fps_pis_x_breech", "wpn_fps_pis_x_chinchilla", "wpn_fps_pis_x_breech",
+      "wpn_fps_pis_x_shrew", "wpn_fps_pis_x_hs2000", "wpn_fps_pis_x_g18c", "wpn_fps_pis_x_beer", "wpn_fps_pis_x_czech", "wpn_fps_pis_x_stech", "wpn_fps_pis_x_holt",
+      "wpn_fps_pis_x_pmm", "wpn_fps_pis_x_korth", "wpn_fps_pis_x_2006m", "wpn_fps_smg_x_akmsu", "wpn_fps_smg_x_m45", "wpn_fps_smg_x_mp5", "wpn_fps_smg_x_mp7",
+      "wpn_fps_smg_x_sr2", "wpn_fps_smg_x_mac10", "wpn_fps_smg_x_cobray", "wpn_fps_smg_x_m1928", "wpn_fps_smg_x_pm9", "wpn_fps_smg_x_scorpion", "wpn_fps_smg_x_baka",
+      "wpn_fps_smg_x_mp9", "wpn_fps_smg_x_olympic", "wpn_fps_smg_x_schakal", "wpn_fps_smg_x_shepheard", "wpn_fps_smg_x_vityaz", "wpn_fps_smg_x_erma", "wpn_fps_smg_x_tec9",
+      "wpn_fps_smg_x_p90", "wpn_fps_smg_x_polymer", "wpn_fps_smg_x_coal", "wpn_fps_smg_x_sterling", "wpn_fps_smg_x_uzi", "wpn_fps_sho_x_rota", "wpn_fps_sho_x_sko12",
+      "wpn_fps_sho_x_basset", "wpn_fps_pis_x_judge" }
+    for _, weapon in ipairs(akimbos) do
+      if self[weapon].override then
+        for _, mod in pairs(self[weapon].override) do
+          if mod.stats and mod.stats.extra_ammo then mod.stats = nil end
+        end
+      end
     end
   end
 
@@ -105,20 +122,6 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
   }
 
   --table.insert(self.parts.wpn_fps_m4_upg_fg_mk12.adds, "wpn_fps_m4_upg_fg_mk12_bipod_dummy")
-
-  -- Temporary totalammo fix (TO BE REMOVED LATER)
-  for DataName, data in pairs(self) do
-    if data.override then
-      for _, mod in pairs(data.override) do
-        if mod.stats and mod.stats.total_ammo_mod then mod.stats.total_ammo_mod = 0 end
-      end
-
-    elseif DataName == "parts" then
-      for _, mod in pairs(data) do
-        if mod.stats and mod.stats.total_ammo_mod then mod.stats.total_ammo_mod = nil end
-      end
-    end
-  end
 
   -- Default weapon changes
   for i, mod in ipairs(self.wpn_fps_pis_beer.uses_parts) do
