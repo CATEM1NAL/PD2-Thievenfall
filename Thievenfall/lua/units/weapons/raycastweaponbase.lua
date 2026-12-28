@@ -313,13 +313,12 @@ Hooks:OverrideFunction(RaycastWeaponBase, "add_ammo_from_bag", function(self, av
   return can_have
 end)
 
---[[
--- uncomment to see spread values, used for testing
+--[[ uncomment to see spread values, used for testing
 Hooks:PostHook(NewRaycastWeaponBase, "_get_spread", "CrimDusk_NewRaycastGetSpread", function(self)
   local spread_x, spread_y = Hooks:GetReturn()
   CrimDusk.Log(FileIdent, "Spread: " .. spread_x .. " " .. spread_y)
 end)
-]]
+--]]
 
 -- Mag Plus
 Hooks:OverrideFunction(NewRaycastWeaponBase, "calculate_ammo_max_per_clip", function(self)

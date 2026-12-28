@@ -5,6 +5,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
 
   -- Apply weapon part stat changes
   for Part, StatTable in pairs(Global.CrimDusk.weapon_parts.stats) do
+    self.parts[Part].stats = self.parts[Part].stats or {}
     local OriginalZoom = self.parts[Part].stats.zoom
     local GadgetZoom = self.parts[Part].stats.gadget_zoom
     self.parts[Part].stats = StatTable
@@ -20,14 +21,6 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
 
   for Part, StatTable in pairs(Global.CrimDusk.weapon_parts.custom_stats) do self.parts[Part].custom_stats = StatTable end
   for Part, PerkTable in pairs(Global.CrimDusk.weapon_parts.perks) do self.parts[Part].perks = PerkTable end
-
-  -- Magazine capacities
-  for magazine, data in pairs(Global.CrimDusk.weapon_parts.mags) do
-    if not self.parts[magazine].stats then self.parts[magazine].stats = {} end
-    if data.extra_ammo then self.parts[magazine].stats.extra_ammo = data.extra_ammo end
-    if data.reload then self.parts[magazine].stats.reload = data.reload end
-    if data.extra_mags then self.parts[magazine].stats.extra_mags = data.extra_mags end
-  end
 
   -- Overrides
   self.wpn_fps_sho_x_basset.override.wpn_fps_sho_basset_m_extended.stats.extra_ammo = 10 -- Grimm/Izhma extended mag
@@ -125,6 +118,18 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
         if mod.stats and mod.stats.total_ammo_mod then mod.stats.total_ammo_mod = nil end
       end
     end
+  end
+
+  -- Default weapon changes
+  for i, mod in ipairs(self.wpn_fps_pis_beer.uses_parts) do
+    if mod == "wpn_fps_upg_i_burstfire" then table.remove(self.wpn_fps_pis_beer.uses_parts, i) break end
+  end
+  for i, mod in ipairs(self.wpn_fps_pis_x_beer.uses_parts) do
+    if mod == "wpn_fps_upg_i_burstfire" then table.remove(self.wpn_fps_pis_x_beer.uses_parts, i) break end
+  end
+
+  for i, mod in ipairs(self.wpn_fps_ass_famas.uses_parts) do
+    if mod == "wpn_fps_upg_i_burstfire" then table.remove(self.wpn_fps_ass_famas.uses_parts, i) break end
   end
 
   --[[ for index, mod in ipairs(self.wpn_fps_ass_contraband.default_blueprint) do

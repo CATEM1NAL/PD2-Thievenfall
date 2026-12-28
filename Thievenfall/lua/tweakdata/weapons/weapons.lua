@@ -125,9 +125,18 @@ local function ModifyStats(self, WeaponClassName, WeaponClassData)
       PickupChanged = true
     end
 
-    if Data.mode then self[Weapon].FIRE_MODE = Data.mode end -- fire mode
-    if Data.burst then self[Weapon].BURST_COUNT = Data.burst end -- shots per burst
-    if Data.burst_cd then self[Weapon].fire_mode_data.burst_cooldown = Data.burst_cd end -- burst cooldown
+    self[Weapon].FIRE_MODE = Data.mode or self[Weapon].FIRE_MODE
+    self[Weapon].BURST_COUNT = Data.burst or self[Weapon].BURST_COUNT
+    self[Weapon].fire_mode_data.burst_cooldown = Data.burst_cd or self[Weapon].fire_mode_data.burst_cooldown
+    if Data.mode == "burst" then self[Weapon].CAN_TOGGLE_FIREMODE = nil end
+
+    if Akimbo then
+      Akimbo.FIRE_MODE = Data.mode or Akimbo.FIRE_MODE
+      Akimbo.BURST_COUNT = Data.burst or Akimbo.BURST_COUNT
+      Akimbo.fire_mode_data.burst_cooldown = Data.burst_cd or Akimbo.fire_mode_data.burst_cooldown
+      if Data.mode == "burst" then Akimbo.CAN_TOGGLE_FIREMODE = nil end
+    end
+
     if Data.pellets then self[Weapon].rays = Data.pellets end -- pellets per shot
 
     for Stat, Value in pairs(Data) do -- Apply custom stat overrides
@@ -174,7 +183,7 @@ local function ModifyStats(self, WeaponClassName, WeaponClassData)
         elseif self[CrewNameConversion[Weapon]] then self[CrewNameConversion[Weapon]].CLIP_AMMO_MAX = Value end
 
         self[Weapon].CLIP_AMMO_MAX = Value
-        if Akimbo then Akimbo.CLIP_AMMO_MAX = Value end
+        if Akimbo then Akimbo.CLIP_AMMO_MAX = Value * 2 end
 
       elseif Stat == "reload" then -- Reload speed
         self[Weapon].stats.reload = Value
@@ -251,6 +260,10 @@ Hooks:PostHook(WeaponTweakData, "init", "CrimDusk_WeaponTweakInit", function(sel
   self.bessy.special_damage_multiplier = 60
   self.huntsman.has_description = true
   self.ksg.has_description = true
+  self.beer.has_description = true
+  self.x_beer.has_description = true
+  self.famas.has_description = true
+  self.ms3gl.has_description = true
   self.huntsman.burst = { fire_rate = 0 }
 
   -- CAR-4 exclusive set

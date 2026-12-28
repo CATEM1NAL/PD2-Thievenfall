@@ -947,7 +947,6 @@ Hooks:PostHook(SkillTreeTweakData, "init", "CrimDusk_SkillTreeTweakInit", functi
     self.skills.reload_speed = {
       { upgrades = { "weapon_passive_reload_speed_multiplier" }, cost = self.costs.default },
       { upgrades = { "weapon_passive_reload_speed_multiplier_2" }, cost = self.costs.default },
-      { upgrades = { "weapon_passive_reload_speed_multiplier_3" }, cost = self.costs.default },
       name_id = "menu_reload_speed", desc_id = "menu_reload_speed_desc", icon_xy = { 1, 9 }
     }
     self.skills.silencer_statboost = {
@@ -968,7 +967,6 @@ Hooks:PostHook(SkillTreeTweakData, "init", "CrimDusk_SkillTreeTweakInit", functi
     self.skills.pager_snatch = {
       { upgrades = { "player_melee_kill_snatch_pager_chance" }, cost = self.costs.default },
       { upgrades = { "player_melee_kill_snatch_pager_chance_2" }, cost = self.costs.default },
-      { upgrades = { "player_melee_kill_snatch_pager_chance_3" }, cost = self.costs.default },
       name_id = "menu_pager_snatch", desc_id = "menu_pager_snatch_desc", icon_xy = { 0, 0 }
     }
     self.skills.blanks = {

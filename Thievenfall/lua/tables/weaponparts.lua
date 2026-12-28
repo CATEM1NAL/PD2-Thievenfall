@@ -3,10 +3,6 @@
   so it's important to get these right and put them in the right places. This file is only loaded on game launch,
   meaning any modifications require a full restart to apply.
 
-  **weapon_parts.mags**: this table only modifies existing magazines. Any stats not included here are unchanged from vanilla.
-    In future this table will likely be deprecated and be merged into weapon_parts.stats.
-    Only uses the **extra_ammo**, **extra_mags**, and **reload** stats from **weapon_parts.stats**.
-
   **weapon_parts.custom_stats**: encompasses more complex stat changes:
     **fire_rate_multiplier**: Float. Modifies fire rate.
     **ammo_pickup_[min/max]_mul**: Float. Modifies the minimum/maximum ammo pickup.
@@ -15,7 +11,7 @@
     **can_shoot_through_enemy**: Bool. Whether this mod enables bullet pen on characters.
     **can_shoot_through_shield**: Bool. Whether this mod enables bullet pen on shields.
     **can_shoot_through_wall**: Bool. Whether this mod enables bullet pen through walls.
-    **rays**: Int. How many shots the weapon fires at once with this mod (i.e. shotgun pellets).
+    **rays**: Int. How many shots the weapon fires at once (i.e. shotgun pellets).
 
   **weapon_parts.perks**: special features.
     **silencer**: this mod is a silencer.
@@ -63,9 +59,8 @@ local attachments = {
   sniper_iron = { concealment = 2, value = 4 },
 
   -- Mags
-  quadstack = { extra_ammo = 30, reload = -2, extra_mags = -1 },
-  low_capacity = { extra_ammo = -10, reload = 10, extra_mags = 1 },
-  quickpull = { reload = 4 },
+  quadstack = { concealment = -1, extra_ammo = 30, reload = -2, recoil = 1, extra_mags = -2, value = 3 },
+  quickpull = { concealment = -1, reload = 4, extra_mags = -1, recoil = -1, value = 2 },
 
   -- Barrels
   dmr_kit = { fire_rate_multiplier = 0.65, ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5, movement_speed = 0.95 },
@@ -80,29 +75,6 @@ local attachments = {
 }
 
 Global.CrimDusk.weapon_parts = {
-  mags = {
-    wpn_fps_upg_m4_m_straight_vanilla = { reload = 10 },
-
-    wpn_fps_sho_basset_m_extended = { extra_ammo = 5, reload = -4, extra_mags = -1 },
-    wpn_fps_sho_aa12_mag_drum = { extra_ammo = 12, reload = -4, extra_mags = -1 },
-    wpn_fps_m4_uupg_m_std = { extra_ammo = 10 },
-    wpn_fps_sho_bleckert_magazine_horse = { extra_ammo = 2, reload = -1 },
-    wpn_fps_smg_shepheard_mag_extended = { extra_ammo = 10, reload = -2, extra_mags = -1 },
-
-    wpn_fps_upg_m4_m_quad = attachments.quadstack,
-    wpn_fps_upg_ak_m_quad = attachments.quadstack,
-
-    wpn_fps_smg_p90_m_strap = attachments.quickpull,
-    wpn_fps_ass_aug_m_quick = attachments.quickpull,
-    wpn_fps_m4_upg_m_quick = attachments.quickpull,
-    wpn_fps_upg_ak_m_quick = attachments.quickpull,
-    wpn_fps_ass_g36_m_quick = attachments.quickpull,
-    wpn_fps_smg_mac10_m_quick = attachments.quickpull,
-    wpn_fps_smg_sr2_m_quick = attachments.quickpull,
-
-    wpn_fps_upg_m4_m_straight = attachments.low_capacity,
-  },
-
   custom_stats = {
     -- DMR kits
     wpn_fps_upg_ass_m4_b_beowulf = attachments.dmr_kit,
@@ -229,9 +201,9 @@ Global.CrimDusk.weapon_parts = {
 
     -- DMR kits
     wpn_fps_upg_ass_m4_b_beowulf = { concealment = -4, damage = 50, recoil = -10, spread = 4, value = 1 },
-    wpn_fps_upg_ass_ak_b_zastava = { concealment = -4, damage = 49, coil = -3, spread = 2, value = 1 },
+    wpn_fps_upg_ass_ak_b_zastava = { concealment = -4, damage = 49, recoil = -3, spread = 2, value = 1 },
     wpn_fps_ass_g3_b_sniper = { concealment = -2, damage = 50, extra_ammo = -10, recoil = -1, spread = 2, value = 2 },
-    wpn_fps_ass_shak12_body_vks = { damage = 49, coil = -3, spread = 2, total_ammo_mod = -12, value = 1 },
+    wpn_fps_ass_shak12_body_vks = { damage = 49, recoil = -3, spread = 2, total_ammo_mod = -12, value = 1 },
     wpn_fps_ass_famas_b_sniper = { concealment = -4, damage = 51, recoil = -10, spread = 4, value = 1 },
     wpn_fps_ass_vhs_b_sniper = { concealment = -4, damage = 51, recoil = -10, spread = 4, value = 1 },
     wpn_fps_ass_galil_fg_sniper = { concealment = -4, damage = 43, recoil = -10, spread = 4, value = 1 },
@@ -252,14 +224,64 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_ass_fal_fg_01 = { concealment = 4, damage = -8, recoil = 2, spread = -4, value = 2 },
     wpn_fps_upg_ak_b_draco = { concealment = 4, damage = -8, recoil = 2, spread = -4, value = 2 },
     wpn_fps_smg_mp5_fg_m5k = { concealment = 3, damage = -6, recoil = 2, spread = -4, value = 2 },
+    wpn_fps_sho_boot_b_short = { concealment = 1, extra_ammo = -1, recoil = -2, spread = -2, value = 1 },
 
     -- Long barrels
     wpn_fps_lmg_m134_barrel_extreme = { concealment = -1, recoil = -3, spread = 3, value = 1 },
+    wpn_fps_snp_sbl_b_long = { concealment = -1, extra_ammo = -1, recoil = 1, spread = 2, value = 1 },
+    wpn_fps_snp_winchester_b_long = { concealment = -2, extra_ammo = 2, recoil = 1 },
+    wpn_fps_sho_boot_b_long = { concealment = -1, extra_ammo = 1, recoil = 1, spread = 1, value = 1 },
+    wpn_fps_sho_m590_b_long = { concealment = -1, extra_ammo = 3, recoil = 1, spread = 1, value = 1 },
 
     -- Fire mode
     wpn_fps_upg_i_singlefire = { recoil = -3, spread = 2, value = 5 },
     wpn_fps_upg_i_autofire = { recoil = 2, spread = -1, value = 8 },
     wpn_fps_upg_i_burstfire = { recoil = -2, spread = 1, value = 8 },
+
+    -- Short magazines
+    wpn_fps_upg_m4_m_straight_vanilla = { reload = 10, extra_mags = 1 },
+    wpn_fps_upg_m4_m_straight = { concealment = 1, extra_ammo = -10, reload = 10, extra_mags = 1, value = 2 },
+    wpn_fps_smg_schakal_m_short = { concealment = 1, extra_ammo = -5, reload = 2, recoil = -1, value = 1 },
+    wpn_fps_smg_sterling_m_short = { concealment = 1, extra_ammo = -18, reload = 4, value = 1 },
+
+    -- Quickpull magazines
+    wpn_fps_smg_p90_m_strap = attachments.quickpull,
+    wpn_fps_ass_aug_m_quick = attachments.quickpull,
+    wpn_fps_m4_upg_m_quick = attachments.quickpull,
+    wpn_fps_upg_ak_m_quick = attachments.quickpull,
+    wpn_fps_ass_g36_m_quick = attachments.quickpull,
+    wpn_fps_smg_sr2_m_quick = attachments.quickpull,
+
+    wpn_fps_smg_mac10_m_quick = { concealment = -3, extra_ammo = 10, extra_mags = -2, reload = -1, value = 2 },
+
+    -- Extended magazines
+    wpn_fps_upg_m4_m_quad = attachments.quadstack,
+    wpn_fps_upg_ak_m_quad = attachments.quadstack,
+
+    wpn_fps_pis_g18c_m_mag_33rnd = { concealment = -2, extra_ammo = 10, extra_mags = -1, reload = -2, recoil = 1, value = 6 },
+    wpn_fps_pis_p226_m_extended = { concealment = -2, extra_ammo = 12, extra_mags = -1, reload = -2, recoil = 1, value = 1 },
+    wpn_fps_pis_1911_m_extended = { concealment = -2, extra_ammo = 4, extra_mags = -1, reload = -2, recoil = 1, value = 1 },
+    wpn_fps_pis_1911_m_big = { concealment = -3, extra_ammo = 7, extra_mags = -1, reload = -3, recoil = 2, value = 2 },
+    wpn_fps_pis_beretta_m_extended = { concealment = -2, extra_ammo = 5, extra_mags = -1, reload = -2, recoil = 1, value = 2 },
+    wpn_fps_pis_type54_m_ext = { concealment = -1, extra_ammo = 6, extra_mags = -1, reload = -2, recoil = 1, value = 1 },
+    wpn_fps_pis_lemming_m_ext = { concealment = -1, extra_ammo = 10, extra_mags = -1, reload = -2, recoil = 1, value = 1 },
+    wpn_fps_pis_beer_m_extended = { concealment = -1, extra_ammo = 5, extra_mags = -1, reload = -2, recoil = 1, value = 3 },
+    wpn_fps_pis_czech_m_extended = { concealment = -1, extra_ammo = 6, extra_mags = -1, reload = -2, recoil = 1, value = 1 },
+    wpn_fps_smg_mp7_m_extended = { concealment = -2, extra_ammo = 20, extra_mags = -2, reload = -2, recoil = 1, value = 1 },
+    wpn_fps_smg_mac10_m_extended = { concealment = -2, extra_ammo = 10, extra_mags = -1, reload = -2, recoil = 1, value = 2 },
+    wpn_fps_smg_scorpion_m_extended = { concealment = -3, extra_mags = -2, reload = 5, recoil = 2, value = 1 },
+    wpn_fps_smg_mp9_m_extended = { concealment = -1, extra_ammo = 10, extra_mags = -1, reload = -2, recoil = 1, value = 4 },
+    wpn_fps_smg_schakal_m_long = { concealment = -2, extra_ammo = 10, extra_mags = -1, reload = -2, recoil = 1, value = 1 },
+    wpn_fps_smg_speen_magazine_extended = { concealment = -1, extra_ammo = 10, extra_mags = -2, reload = -2, value = 3 },
+    wpn_fps_smg_tec9_m_extended = { concealment = -1, extra_ammo = 14, extra_mags = -1, reload = -2, value = 4 },
+    wpn_fps_smg_sterling_m_long = { concealment = -1, extra_ammo = 18, extra_mags = -2, reload = -2, value = 1 },
+    wpn_fps_lmg_hcar_m_stick = { extra_ammo = 10, reload = -2, extra_mags = -1, value = 3 },
+    wpn_fps_lmg_hcar_m_drum = { extra_ammo = 40, reload = -4, extra_mags = -3, value = 3 },
+    wpn_fps_sho_basset_m_extended = { concealment = -2, extra_ammo = 5, reload = -4, extra_mags = -1, value = 1 },
+    wpn_fps_sho_aa12_mag_drum = { concealment = -4, extra_ammo = 12, reload = -4, extra_mags = -1, value = 1 },
+    wpn_fps_m4_uupg_m_std = { concealment = -1, extra_ammo = 10, value = 1 },
+    wpn_fps_sho_bleckert_magazine_horse = { concealment = -1, extra_ammo = 2, reload = -1, value = 5 },
+    wpn_fps_smg_shepheard_mag_extended = { extra_ammo = 10, reload = -2, extra_mags = -1, value = 1 },
 
     -- Barrel Extensions
     wpn_fps_upg_ns_ass_smg_stubby = attachments.flash_hider,

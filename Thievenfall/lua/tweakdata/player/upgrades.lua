@@ -48,7 +48,7 @@ Hooks:PostHook(UpgradesTweakData, "init", "CrimDusk_InitUpgradeTweakData", funct
   self.first_aid_kit.revived_damage_reduction = { {0.5, 5}, {0, 5} } -- Painkillers
   self.values.player.convert_enemies_damage_multiplier = { 1.5, 2 } -- Joker damage
   self.values.player.passive_convert_enemies_health_multiplier = { 0.5, 0.1 } -- Joker DR
-  self.values.weapon.passive_reload_speed_multiplier = { 1.25, 1.5, 2 } -- Mag Funnel
+  self.values.weapon.passive_reload_speed_multiplier = { 1.5, 2, 2 } -- Mag Funnel
   self.values.player.regain_throwable_from_ammo = { 1, 2 } -- Scrounger
   self.values.weapon.passive_damage_multiplier = { 1.25 } -- Fast and Furious
   self.values.weapon.passive_headshot_damage_multiplier = { 1.5 } -- Helmet Popping
@@ -67,7 +67,7 @@ Hooks:PostHook(UpgradesTweakData, "init", "CrimDusk_InitUpgradeTweakData", funct
   self.values.player.passive_dodge_chance = { 0.2, 0.4, 0.6 } -- Evasive (rogue dodge)
   self.values.weapon.modded_damage_multiplier = { 1.25 } -- Tinkerer (damage)
   self.values.player.tape_loop_duration = { 2.5, 10 } -- Cam Loop
-  self.values.player.tape_loop_interact_distance_mul = { 1.5 } -- Cam Loop distance
+  self.values.player.tape_loop_interact_distance_mul = { 3.34 } -- Cam Loop distance
   self.values.weapon.mrwi_swap_speed_multiplier = { 5.8 } -- Tactical Reload switch speed
   self.values.player.melee_damage_dampener = { 0.5, 0 } -- Because Of Training
   self.values.player.melee_damage_stacking = { { melee_multiplier = 1, max_multiplier = 10 } } -- Bloodthirst
