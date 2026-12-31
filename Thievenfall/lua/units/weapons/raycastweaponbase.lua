@@ -333,3 +333,6 @@ end)
 Hooks:OverrideFunction(NewRaycastWeaponBase, "get_add_head_shot_mul", function(self)
   return managers.player:upgrade_value("weapon", "automatic_head_shot_add", nil)
 end)
+
+InstantTinyExplosiveBulletBase = InstantTinyExplosiveBulletBase or class(InstantExplosiveBulletBase)
+InstantTinyExplosiveBulletBase.RANGE = InstantTinyExplosiveBulletBase.RANGE * 0.5

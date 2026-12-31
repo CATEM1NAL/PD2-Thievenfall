@@ -29,7 +29,7 @@ The following values exist:
 
 Global.CrimDusk.weapons.classes = {
   rifles = {
-    hailstorm = { dmg = 12, chamber = 0, nummags = 2 },
+    hailstorm = { dmg = 12, chamber = 0, nummags = 2, burst = 240 },
 
     famas = { dmg = "low", acc = 19, mag = 25, magdump = true, mode = "burst" },
     asval = { dmg = "low", mag = 20, magdump = true, nummags = 5 },
@@ -47,7 +47,7 @@ Global.CrimDusk.weapons.classes = {
     g36 = { dmg = "med", acc = 19 },
     ak5 = { dmg = "med" },
     fal = { dmg = "med", nummags = 5 },
-    galil = { dmg = "med", acc = 19, magdump = true },
+    galil = { dmg = "med", acc = 19, mag = 25, magdump = true },
     tecci = { dmg = "med", nummags = 2, acc = 11 },
     flint = { dmg = "med" },
 
@@ -80,7 +80,7 @@ Global.CrimDusk.weapons.classes = {
     benelli = { dmg = "base", nummags = 2, acc = 5, mag = 7 },
     ksg = { dmg = "base", pellets = 6, nummags = 2, acc = 9, rof = 400, mode = "burst", burst = 2, burst_cd = 0.575 },
     m1897 = { dmg = "base", nummags = 2, acc = 9, mag = 5 },
-    supernova = { dmg = "base", nummags = 2, acc = 9, mag = 4 },
+    supernova = { dmg = "base", nummags = 2, acc = 9, mag = 4, burst = 15 },
     m37 = { dmg = "base", nummags = 2, acc = 9, mag = 4 },
     m590 = { dmg = "base", nummags = 2, acc = 5, mag = 5 },
     boot = { dmg = "base", mag = 5, nummags = 2, acc = 17 },
@@ -91,17 +91,17 @@ Global.CrimDusk.weapons.classes = {
   },
 
   lmgs = {
-    mg42 = { dmg = "low", ap = "none", mag = 50, chamber = 0 },
+    mg42 = { dmg = "low", ap = "none", mag = 50, chamber = 0, magdump = true },
     kacchainsaw = { dmg = "low", ap = "none", mag = 200, chamber = 0 },
     m249 = { dmg = "low", ap = "none", chamber = 0 },
 
     hk21 = { dmg = "med", ap = "none" },
-    hk51b = { dmg = "med", ap = "none", mag = 25, nummags = 4 },
+    hk51b = { dmg = "med", ap = "none", mag = 26, nummags = 4, magdump = true },
     par = { dmg = "med", ap = "none", mag = 100, chamber = 0 },
 
-    rpk = { dmg = "high", ap = "none", mag = 75 },
+    rpk = { dmg = "high", ap = "none", mag = 75, magdump = true },
     hcar = { dmg = "high", ap = "none", nummags = 5 },
-    m60 = { dmg = "high", ap = "none", chamber = 0 }
+    m60 = { dmg = "high", ap = "none", chamber = 0, magdump = true }
   },
 
   snipers = {
@@ -113,11 +113,11 @@ Global.CrimDusk.weapons.classes = {
     qbu88 = { dmg = "low", ap = "none" },
     tti = { dmg = "low", ap = "none" },
     victor = { dmg = "low", acc = 21, ap = "none", mag = 20 },
-    ching = { dmg = "low", ap = "none", rof = 150, chamber = 0 },
+    ching = { dmg = "low", ap = "none", rof = 150, chamber = 0, magdump = true },
 
     msr = { dmg = "low", ap = "basic" },
-    winchester1874 = { dmg = "low", ap = "basic", mag = 12 },
-    scout = { dmg = "low", ap = "basic" },
+    winchester1874 = { dmg = "low", ap = "basic", mag = 12, nummags = 2 },
+    scout = { dmg = "low", acc = 21, ap = "basic", reload = 25 },
     r700 = { dmg = "low", ap = "basic", mag = 5 },
 
     r93 = { dmg = "high", ap = "shields", mag = 5 },
@@ -126,8 +126,8 @@ Global.CrimDusk.weapons.classes = {
     desertfox = { dmg = "high", ap = "shields" },
     mosin = { dmg = "high", ap = "shields" },
     contender = { dmg = "high", ap = "shields", chamber = 0 },
-    awp = { dmg = "high", ap = "full", mag = 5 },
-    sbl = { dmg = "high", ap = "basic", mag = 6 }
+    awp = { dmgmult = 5, dmg = 40, ap = "shields", rof = 60, mag = 5 },
+    sbl = { dmg = "high", ap = "basic", mag = 6, nummags = 2 }
   },
 
   pistols = {
@@ -144,7 +144,7 @@ Global.CrimDusk.weapons.classes = {
     legacy = { dmg = "low", magdump = true },
     shrew = { dmg = "low", mag = 7, nummags = 5 },
     g26 = { dmg = "low", mag = 12 },
-    jowi = { dmg = "low", mag = 12, nummags = 3 }, -- Akimbo G26
+    jowi = { dmg = "low", mag = 12, nummags = 3, chamber = 2, magdump = true }, -- Akimbo G26
     holt = { dmg = "low" },
     maxim9 = { dmg = "low", magdump = true },
     pl14 = { dmg = "low", mag = 14, magdump = true },
@@ -171,13 +171,13 @@ Global.CrimDusk.weapons.classes = {
   revolvers = {
     deagle = { dmg = "low", mag = 9, magdump = true },
     mateba = { dmg = "low", ap = "none", magdump = true, chamber = 0 },
-    x_2006m = { dmg = "low", ap = "none", magdump = true, chamber = 0 },
+    x_2006m = { dmg = "low", ap = "none", mag = 6, magdump = true, chamber = 0 },
     korth = { dmg = "low", ap = "none", magdump = true, chamber = 0 },
 
     peacemaker = { dmgmult = 1, dmg = 100, ap = "basic", chamber = 0 },
 
     new_raging_bull = { dmg = "high", ap = "basic", rof = 120, acc = 21, stab = 1, magdump = true, chamber = 0 },
-    x_rage = { dmg = "high", ap = "basic", rof = 120, acc = 11, stab = 1, magdump = true, chamber = 0 },
+    x_rage = { dmg = "high", ap = "basic", rof = 120, acc = 11, stab = 1, mag = 6, magdump = true, chamber = 0 },
     chinchilla = { dmg = "high", ap = "basic", rof = 240, acc = 9, stab = 21, magdump = true, chamber = 0 },
 
     rsh12 = { dmg = 75, ap = "shields", rof = 90, magdump = true, chamber = 0 }
@@ -198,7 +198,7 @@ Global.CrimDusk.weapons.classes = {
     p90 = { dmg = "low", ap = "basic", nummags = 2 },
     vityaz = { dmg = "low" },
     new_mp5 = { dmg = "low" },
-    x_mp5 = { dmg = "low", nummags = 3 },
+    x_mp5 = { dmg = "low", mag = 30, nummags = 3, magdump = true },
     shepheard = { dmg = "low", nummags = 5 },
     uzi = { dmg = "low", chamber = 0, mag = 32 },
     m45 = { dmg = "low", chamber = 0, mag = 36 },

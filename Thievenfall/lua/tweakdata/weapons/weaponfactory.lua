@@ -114,14 +114,123 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
     value = 1
   }
 
+  -- Exclusive set ammo types
+  self.parts.wpn_fps_conversion_ammo_elec = {
+    a_obj = "a_body", type = "ammo", sub_type = "ammo_electric", stats = { value = 1 },
+    unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy", third_unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy",
+    custom_stats = { bullet_class = "InstantElectricBulletBase", can_shoot_through_enemy = false, can_shoot_through_shield = false, can_shoot_through_wall = false }
+  }
+  self.parts.wpn_fps_conversion_ammo_expsmall = {
+    a_obj = "a_body", type = "ammo", sub_type = "ammo_explosive", stats = { value = 1 },
+    unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy", third_unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy",
+    custom_stats = { bullet_class = "InstantTinyExplosiveBulletBase", ignore_statistic = true, can_shoot_through_enemy = false, can_shoot_through_shield = false, can_shoot_through_wall = false }
+  }
+  self.parts.wpn_fps_conversion_ammo_conc = {
+    a_obj = "a_body", type = "ammo", sub_type = "ammo_explosive", stats = { value = 1 },
+    unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy", third_unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy",
+    custom_stats = { bullet_class = "ConcussiveInstantBulletBase", ammo_pickup_min_mul = 0.75, ammo_pickup_max_mul = 0.75 }
+  }
+  self.parts.wpn_fps_conversion_ammo_poison = {
+    a_obj = "a_body", type = "ammo", sub_type = "ammo_poison", stats = { value = 1 },
+    unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy", third_unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy",
+    custom_stats = { bullet_class = "PoisonBulletBase", dot_data_name = "ammo_rip" }
+  }
+  self.parts.wpn_fps_conversion_ammo_custom = {
+    a_obj = "a_body", type = "ammo", sub_type = "ammo_slug", stats = { value = 1 },
+    unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy", third_unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy"
+  }
+
+  -- Korth exclusive set
+  table.insert(self.parts.wpn_fps_pis_korth_conversionkit.adds, "wpn_fps_conversion_ammo_elec")
+
+  -- WASP exclusive set
+  table.insert(self.parts.wpn_fps_smg_fmg9_conversion.adds, "wpn_fps_conversion_ammo_expsmall")
+
+  -- Scout exclusive set
+  self.parts.wpn_fps_snp_scout_conversion.forbids = { "wpn_fps_snp_scout_bolt_speed" }
+
+  -- Argos exclusive set
+  table.insert(self.parts.wpn_fps_sho_ultima_body_kit.adds, "wpn_fps_conversion_ammo_elec")
+  self.parts.wpn_fps_sho_ultima_body_kit.override.wpn_fps_sho_ultima_body_standard.perks = {}
+  self.parts.wpn_fps_sho_ultima_body_kit.override.wpn_fps_conversion_ammo_elec = {
+    custom_stats = { bullet_class = "InstantElectricBulletBase", ammo_pickup_min_mul = 0.75, ammo_pickup_max_mul = 0.75 }
+  }
+
+  -- VD12 exclusive set
+  self.parts.wpn_fps_sho_sko12_conversion.adds = { "wpn_fps_conversion_ammo_conc" }
+
+  -- Rodion exclusive set
+  self.parts.wpn_fps_ass_tkb_conversion.adds = { "wpn_fps_conversion_ammo_poison" }
+
+  -- G2 exclusive set
+  self.parts.wpn_fps_snp_contender_conversion.adds = { "wpn_fps_conversion_ammo_expsmall" }
+  self.parts.wpn_fps_snp_contender_conversion.override.wpn_fps_conversion_ammo_expsmall = {
+    custom_stats = { bullet_class = "InstantExplosiveBulletBase", ignore_statistic = true, can_shoot_through_enemy = false, can_shoot_through_shield = false, can_shoot_through_wall = false }
+  }
+
+  -- Stoner exclusive set
+  self.parts.wpn_fps_lmg_kacchainsaw_conversionkit.adds = { "wpn_fps_conversion_ammo_elec" }
+
+  -- HCAR exclusive set
+  table.insert(self.parts.wpn_fps_lmg_hcar_body_conversionkit.adds, "wpn_fps_conversion_ammo_expsmall")
+
+  -- AWP Dragon Lore
+  table.insert(self.parts.wpn_fps_snp_awp_conversion_dragonlore.adds, "wpn_fps_conversion_ammo_custom")
+  self.parts.wpn_fps_snp_awp_conversion_dragonlore.override.wpn_fps_conversion_ammo_custom = {
+    custom_stats = { can_shoot_through_wall = true }
+  }
+
+  -- AWP Badlands
+  self.parts.wpn_fps_snp_awp_conversion_wildlands.adds = { "wpn_fps_conversion_ammo_expsmall" }
+  self.parts.wpn_fps_snp_awp_conversion_wildlands.override.wpn_fps_conversion_ammo_expsmall = {
+    custom_stats = { bullet_class = "InstantExplosiveBulletBase", ignore_statistic = true, can_shoot_through_enemy = false, can_shoot_through_shield = false, can_shoot_through_wall = false }
+  }
+
+  -- Hailstorm set
+  table.insert(self.parts.wpn_fps_hailstorm_conversion.adds, "wpn_fps_conversion_ammo_custom")
+  self.parts.wpn_fps_hailstorm_conversion.override.wpn_fps_conversion_ammo_custom = {
+    custom_stats = { can_shoot_through_enemy = true, armor_piercing_add = 1, can_shoot_through_shield = true, can_shoot_through_wall = true }
+  }
+
+  -- Deimos set
+  table.insert(self.parts.wpn_fps_sho_supernova_conversion.adds, "wpn_fps_conversion_ammo_custom")
+  self.parts.wpn_fps_sho_supernova_conversion.override.wpn_fps_conversion_ammo_custom = {
+    custom_stats = { can_shoot_through_enemy = true }
+  }
+
   -- M4 exclusive set (TODO; get this working)
   self.parts.wpn_fps_m4_upg_fg_mk12_bipod_dummy = {
     a_obj = "a_body", type = "bipod", sub_type = "bipod", stats = { value = 1 },
     animations = { deploy = "deploy", undeploy = "undeploy" }, perks = { "bipod" },
     unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy"
   }
-
+  table.insert(self.parts.wpn_fps_m4_upg_fg_mk12.adds, "wpn_fps_conversion_ammo_custom")
   --table.insert(self.parts.wpn_fps_m4_upg_fg_mk12.adds, "wpn_fps_m4_upg_fg_mk12_bipod_dummy")
+  self.parts.wpn_fps_m4_upg_fg_mk12.override.wpn_fps_conversion_ammo_custom = {
+    custom_stats = { can_shoot_through_enemy = true }
+  }
+
+  -- Deagle exclusive set
+  table.insert(self.parts.wpn_fps_pis_deagle_ck.adds, "wpn_fps_conversion_ammo_custom")
+  self.parts.wpn_fps_pis_deagle_ck.override.wpn_fps_conversion_ammo_custom = {
+    custom_stats = { can_shoot_through_enemy = true }
+  }
+
+  -- Block custom ammo for shotgun sets
+  do local ShotgunAmmo = { "wpn_fps_upg_a_custom_free", "wpn_fps_upg_a_rip", "wpn_fps_upg_a_explosive", "wpn_fps_upg_a_piercing", "wpn_fps_upg_a_slug", "wpn_fps_upg_a_dragons_breath" }
+    for _, ammo in ipairs(ShotgunAmmo) do
+      table.insert(self.parts.wpn_fps_sho_ultima_body_kit.forbids, ammo) -- forced electric
+      table.insert(self.parts.wpn_fps_sho_sko12_conversion.forbids, ammo) -- forced concussion
+    end
+  end
+
+  -- Match Strike Magazine
+  self.parts.wpn_fps_strike_incen_ammo = {
+    a_obj = "a_body", type = "ammo", sub_type = "ammo_dragons_breath", stats = { value = 1 }, hit_effect = "dragonsbreath",
+    unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy", third_unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy",
+    custom_stats = { bullet_class = "FlameBulletBase", dot_data_name = "ammo_dragons_breath", ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5 }
+  }
+  self.parts.wpn_fps_m4_uupg_m_strike.adds = { "wpn_fps_strike_incen_ammo" }
 
   -- Default weapon changes
   for i, mod in ipairs(self.wpn_fps_pis_beer.uses_parts) do
@@ -135,7 +244,9 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
     if mod == "wpn_fps_upg_i_burstfire" then table.remove(self.wpn_fps_ass_famas.uses_parts, i) break end
   end
 
-  --[[ for index, mod in ipairs(self.wpn_fps_ass_contraband.default_blueprint) do
+  --[[
+  for index, mod in ipairs(self.wpn_fps_ass_contraband.default_blueprint) do
     if mod == "wpn_fps_ass_contraband_gl_m203" then table.remove(self.wpn_fps_ass_contraband.default_blueprint, index) break end
-  end ]]
+  end
+  ]]
 end)

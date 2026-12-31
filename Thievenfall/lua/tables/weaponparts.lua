@@ -12,6 +12,7 @@
     **can_shoot_through_shield**: Bool. Whether this mod enables bullet pen on shields.
     **can_shoot_through_wall**: Bool. Whether this mod enables bullet pen through walls.
     **rays**: Int. How many shots the weapon fires at once (i.e. shotgun pellets).
+    **falloff_mul**: Float. Modifies damage falloff distance(?).
 
   **weapon_parts.perks**: special features.
     **silencer**: this mod is a silencer.
@@ -61,6 +62,7 @@ local attachments = {
   -- Mags
   quadstack = { concealment = -1, extra_ammo = 30, reload = -2, recoil = 1, extra_mags = -2, value = 3 },
   quickpull = { concealment = -1, reload = 4, extra_mags = -1, recoil = -1, value = 2 },
+  recoilmag = { recoil = 1, spread = -1, value = 1 },
 
   -- Barrels
   dmr_kit = { fire_rate_multiplier = 0.65, ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5, movement_speed = 0.95 },
@@ -109,14 +111,27 @@ Global.CrimDusk.weapon_parts = {
 
     -- Exclusive sets
     wpn_fps_snp_victor_sbr_kit = { fire_rate_multiplier = 5, ammo_pickup_min_mul = 1.05, ammo_pickup_max_mul = 1.05 },
-    wpn_fps_m4_upg_fg_mk12 = { can_shoot_through_enemy = true, fire_rate_multiplier = 1.2, ammo_pickup_min_mul = 0.95, ammo_pickup_max_mul = 0.95 },
+    wpn_fps_m4_upg_fg_mk12 = { fire_rate_multiplier = 1.2, ammo_pickup_min_mul = 0.95, ammo_pickup_max_mul = 0.95 },
     wpn_fps_pis_g17_ck = { armor_piercing_add = 1, can_shoot_through_enemy = true, ammo_pickup_min_mul = 0.8, ammo_pickup_max_mul = 0.8 },
-    wpn_fps_pis_deagle_ck = { can_shoot_through_enemy = true, ammo_pickup_min_mul = 0.75, ammo_pickup_max_mul = 0.75 },
+    wpn_fps_pis_deagle_ck = { ammo_pickup_min_mul = 0.75, ammo_pickup_max_mul = 0.75 },
+    wpn_fps_sho_supernova_conversion = { can_shoot_through_enemy = true, fire_rate_multiplier = 20 },
+    wpn_fps_pis_korth_conversionkit = { ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5 },
+    wpn_fps_smg_fmg9_conversion = { falloff_mul = 5 },
+    wpn_fps_snp_scout_conversion = { fire_rate_multiplier = 1.67 },
+    wpn_fps_sho_sko12_conversion = { falloff_mul = 0.75 },
+    wpn_fps_snp_contender_conversion = { armor_piercing_add = -1, can_shoot_through_shield = false },
+    wpn_fps_lmg_kacchainsaw_conversionkit = { ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5 },
+    wpn_fps_snp_awp_conversion_dragonlore = { fire_rate_multiplier = 0.683 },
+    wpn_fps_lmg_hcar_body_conversionkit = { fire_rate_multiplier = 0.3, ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5 },
+    wpn_fps_hailstorm_conversion = { fire_rate_multiplier = 4 }
   },
 
   perks = {
     wpn_fps_snp_victor_sbr_kit = { "fire_mode_burst" },
-    wpn_fps_m4_upg_fg_mk12  = { "silencer" },
+    wpn_fps_m4_upg_fg_mk12 = { "silencer" },
+    wpn_fps_sho_supernova_conversion = { "fire_mode_burst" },
+    wpn_fps_sho_ultima_body_standard = { "highlight" },
+    wpn_fps_hailstorm_conversion = { "fire_mode_burst" },
   },
 
   stats = {
@@ -244,6 +259,12 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_smg_schakal_m_short = { concealment = 1, extra_ammo = -5, reload = 2, recoil = -1, value = 1 },
     wpn_fps_smg_sterling_m_short = { concealment = 1, extra_ammo = -18, reload = 4, value = 1 },
 
+    -- Recoil magazines
+    wpn_fps_ass_l85a2_m_emag = attachments.recoilmag,
+    wpn_fps_upg_m4_m_l5 = attachments.recoilmag,
+    wpn_fps_upg_m4_m_pmag = attachments.recoilmag,
+    wpn_fps_upg_ak_m_uspalm = attachments.recoilmag,
+
     -- Quickpull magazines
     wpn_fps_smg_p90_m_strap = attachments.quickpull,
     wpn_fps_ass_aug_m_quick = attachments.quickpull,
@@ -282,6 +303,9 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_m4_uupg_m_std = { concealment = -1, extra_ammo = 10, value = 1 },
     wpn_fps_sho_bleckert_magazine_horse = { concealment = -1, extra_ammo = 2, reload = -1, value = 5 },
     wpn_fps_smg_shepheard_mag_extended = { extra_ammo = 10, reload = -2, extra_mags = -1, value = 1 },
+
+    -- Weird mags
+    wpn_fps_m4_uupg_m_strike = { concealment = -1, suppression = -2, extra_mags = -1, extra_ammo = 2, value = 5, desc = true },
 
     -- Barrel Extensions
     wpn_fps_upg_ns_ass_smg_stubby = attachments.flash_hider,
@@ -345,5 +369,18 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_m4_upg_fg_mk12 = { concealment = -5, damage = 10, alert_size = 12, recoil = -5, spread = -5, extra_mags = -1, suppression = 15, value = 4, desc = true },
     wpn_fps_pis_g17_ck = { concealment = -2, damage = 34, suppression = -2, value = 1, desc = true },
     wpn_fps_pis_deagle_ck = { concealment = -3, damage = 40, recoil = -4, spread = -2, suppression = -2, value = 1, desc = true },
+    wpn_fps_pis_korth_conversionkit = { damage = -48, value = 8, desc = true },
+    wpn_fps_sho_supernova_conversion = { concealment = -2, extra_ammo = 3, recoil = -8, spread = 4, value = 9, desc = true },
+    wpn_fps_sho_ultima_body_kit = { concealment = -2, damage = -10, recoil = 4, spread = 4, value = 8 },
+    wpn_fps_smg_fmg9_conversion = { concealment = -4, extra_mags = -1, recoil = 2, alert_size = 12, spread = 3, suppression = 15, value = 6 },
+    wpn_fps_snp_scout_conversion = { concealment = 1, damage = -25, extra_ammo = 2, recoil = 4, spread = -2, reload = 2, value = 1 },
+    wpn_fps_sho_sko12_conversion = { concealment = -2, damage = -5, extra_mags = -1, value = 1, desc = true },
+    wpn_fps_ass_tkb_conversion = { concealment = -4, recoil = 4, spread = -8, value = 5 },
+    wpn_fps_snp_contender_conversion = { damage = 25, value = 3, spread = -6, desc = true },
+    wpn_fps_lmg_kacchainsaw_conversionkit = { damage = -12, value = 8, desc = true },
+    wpn_fps_snp_awp_conversion_dragonlore = { concealment = -5, damage = 60, extra_mags = -1, value = 10, desc = true },
+    wpn_fps_snp_awp_conversion_wildlands = { concealment = -4, damage = -20, extra_ammo = -1, extra_mags = -1, value = 6, desc = true },
+    wpn_fps_lmg_hcar_body_conversionkit = { concealment = -4, damage = 60, recoil = -6, spread = 2, extra_ammo = 40, extra_mags = -3, value = 7, desc = true },
+    wpn_fps_hailstorm_conversion = { spread = -14, recoil = -8, spread_multi = { 2, 0.5 }, value = 1, desc = true },
   }
 }

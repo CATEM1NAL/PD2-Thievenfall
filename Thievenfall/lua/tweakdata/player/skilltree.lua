@@ -26,7 +26,6 @@ Hooks:PostHook(SkillTreeTweakData, "init", "CrimDusk_SkillTreeTweakInit", functi
       "temporary_first_aid_damage_reduction",
       "temporary_passive_revive_damage_reduction_2",
       "akimbo_recoil_index_addend_1",
-      "player_passive_suspicion_bonus",
 
       -- Unlocks
       "body_armor1",
@@ -110,10 +109,10 @@ Hooks:PostHook(SkillTreeTweakData, "init", "CrimDusk_SkillTreeTweakInit", functi
     }
     self.trees[6].name_id = "st_menu_enforcer_armor"
     self.trees[6].tiers = {
-      { "transporter", "armorer_perk", "stun_resistance" },
+      { "transporter", "hitman_perk", "stun_resistance" },
       { "armor_bag_reduction", "juggernaut" },
       { "shock_awe", "nerves_of_steel" },
-      { "crew_recovery", "maniac_base" }
+      { "armorer_perk", "crew_recovery", "maniac_base" }
     }
 
     -- Technician trees
@@ -154,10 +153,10 @@ Hooks:PostHook(SkillTreeTweakData, "init", "CrimDusk_SkillTreeTweakInit", functi
     }
     self.trees[12].name_id = "st_menu_ghost_concealed"
     self.trees[12].tiers = {
-      { "rogue_dodge", "moving_target", "daredevil", "move_speed" },
-      { "crook_skill", "crouch_dodge", "shockproof", "jail_diet" },
+      { "crouch_dodge", "moving_target", "daredevil", "move_speed" },
+      { "crook_skill", "shockproof", "jail_diet" },
       { "ex_pres", "optical_illusion", "second_wind" },
-      { "anarch_rise", }
+      { "anarch_rise", "rogue_dodge" }
     }
 
     -- Convict trees
@@ -169,7 +168,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "CrimDusk_SkillTreeTweakInit", functi
     }
     self.trees[14].name_id = "st_menu_fugitive_berserker"
     self.trees[14].tiers = {
-      { "hitman_perk", "steroids", "because_of_training" },
+      { "steroids", "because_of_training" },
       { "infil_melee", "melee_reload_speed", "yakuza_speed" },
       { "sharp_damage", "drop_soap", "infil_heal", "berserker" },
       { "bloodthirst", "frenzy", "gunserker" }
@@ -700,16 +699,10 @@ Hooks:PostHook(SkillTreeTweakData, "init", "CrimDusk_SkillTreeTweakInit", functi
       name_id = "menu_deck2_7", desc_id = "menu_deck2_7_skill", icon_xy = { 7, 0 }
     }
     self.skills.armorer_perk = {
-      { upgrades = { "player_level_6_armor_multiplier_1", "player_level_7_armor_multiplier_1" }, cost = self.costs.default },
-      { upgrades = { "player_level_6_armor_multiplier_2", "player_level_7_armor_multiplier_2" }, cost = self.costs.default },
-      { upgrades = { "player_level_6_armor_multiplier_3", "player_level_7_armor_multiplier_3" }, cost = self.costs.default },
-      { upgrades = { "player_level_6_armor_multiplier_4", "player_level_7_armor_multiplier_4", "player_armor_grinding_1" }, cost = self.costs.default },
+      { upgrades = { "player_armor_grinding_1" }, cost = self.costs.default },
       name_id = "menu_bulletproof_name", desc_id = "menu_armorer_skill_desc", icon_xy = { 6, 4 }
     }
     self.skills.rogue_dodge = {
-      { upgrades = { "player_passive_dodge_chance_1" }, cost = self.costs.default },
-      { upgrades = { "player_passive_dodge_chance_2" }, cost = self.costs.default },
-      { upgrades = { "player_passive_dodge_chance_3" }, cost = self.costs.default },
       { upgrades = { "player_dodge_ricochet_bullets" }, cost = self.costs.default },
       name_id = "menu_deck4_5", desc_id = "menu_deck4_5_skill", icon_xy = { 7, 3 }
     }

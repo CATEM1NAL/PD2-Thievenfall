@@ -139,11 +139,11 @@ Hooks:PostHook(UpgradesTweakData, "init", "CrimDusk_InitUpgradeTweakData", funct
   self.values.player.max_health_reduction = { 0.25, 0.01 }
 
   -- Crook
-  self.values.player.level_2_armor_multiplier = { 1.4, 1.8, 2.2 } -- LBV
+  self.values.player.level_2_armor_multiplier = { 1.25, 1.5, 1.75 } -- LBV
   self.values.player.level_2_dodge_addend = { 0.05, 0.1, 0.15 } -- LBV
-  self.values.player.level_3_armor_multiplier = { 1.4, 1.8, 2.2 } -- BV
+  self.values.player.level_3_armor_multiplier = { 1.25, 1.5, 1.75 } -- BV
   self.values.player.level_3_dodge_addend = { 0.05, 0.1, 0.15 } -- BV
-  self.values.player.level_4_armor_multiplier = { 1.4, 1.8, 2.2 } -- HBV
+  self.values.player.level_4_armor_multiplier = { 1.25, 1.5, 1.75 } -- HBV
   self.values.player.level_4_dodge_addend = { 0.05, 0.1, 0.15 } -- HBV
 
   -- Trigger Happy
@@ -302,8 +302,8 @@ Hooks:PostHook(UpgradesTweakData, "init", "CrimDusk_InitUpgradeTweakData", funct
   -- Armour stats
   self.values.player.body_armor.movement = { 1.05, 1.05, 1, 0.95, 0.85, 0.75, 0.55 }
   self.values.player.body_armor.concealment = { 30, 30, 26, 21, 18, 12, 1 }
-  self.values.player.body_armor.armor = { 0, 0, 2, 4, 6, 8, 10 }
-  self.values.player.body_armor.dodge = { 0, 0, -0.10, -0.20, -0.35, -0.5, -1 }
+  self.values.player.body_armor.armor = { 0, 0, 2, 4, 8, 12, 16 }
+  self.values.player.body_armor.dodge = { 0.5, 0.5, 0.4, 0.3, 0, -0.1, -1 }
   self.values.player.body_armor.skill_max_health_store = { 10, 10, 7.5, 5, 2.5, 1, 0.5 }
 
   -- Weapon speed penalties
