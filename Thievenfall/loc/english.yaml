@@ -264,9 +264,9 @@ bm_w_r93_desc: "Penetrates enemies, body armor, & shields."
 bm_w_mosin_desc: "Penetrates enemies, body armor, & shields."
 bm_w_contender_desc: "Penetrates enemies, body armor, & shields."
 bm_w_perry_desc: "Penetrates enemies, body armor, & shields."
+bm_w_awp_desc: "Penetrates enemies, body armor, & shields."
 
 # Full AP
-bm_w_awp_desc: "Penetrates all surfaces."
 bm_w_m95_desc: "Penetrates all surfaces."
 
 # No pickup
@@ -430,7 +430,7 @@ bm_w_x_basset: "Akimbo Pike X12K"
 bm_w_striker: "HIC Street Sweeper"
 bm_w_judge: "Tarius Public Defender" # PAYDAY 3 has markings for the manufacturer as "Swanwood"/"SwanWood". I hate this name.
 bm_w_x_judge: "Akimbo Tarius Public Defender"
-bm_w_ultima: "Izhma MP-3 Argos"
+bm_w_ultima: "Izhma MP-155 Argos"
 bm_w_coach: "Reinbeck Claire 1889"
 
 bm_w_scout: "Stefan Pronghorn" # they named their version of Steyr Mannlicher "Stefan Menschenlecker"
@@ -591,16 +591,65 @@ bm_wp_shak12_o_carry_dummy: "Carry Handle"
 
 bm_wp_uupg_o_schmidt: "Orbit Scope  x2.5  /"
 
-## Descriptions
 bm_wp_upg_a_grenade_launcher_hornet_desc: "Fire a burst of armor penetrating rounds."
 
-bm_wp_victor_sbr_desc: "Burst-fire conversion kit."
-bm_wp_m4_upg_fg_mk12_desc: "LSW conversion kit."
-bm_wp_g17_ck_desc: "5.7x28mm conversion kit. Penetrates body armor."
-bm_wp_deagle_conversionkit_desc: ".50AE conversion kit. Penetrates enemies."
+bm_menu_exclusive_set: "Conversion Kit"
+
+bm_wp_victor_sbr_desc: "Burst-fire conversion."
+
+bm_wp_m4_upg_fg_mk12: "Longbore Kit"
+bm_wp_m4_upg_fg_mk12_desc: "LSW conversion."
+
+bm_wp_g17_ck: "Midas Kit"
+bm_wp_g17_ck_desc: "5.7x28mm conversion. Penetrates body armor."
+
+bm_wp_deagle_conversionkit: "Red Rover Kit"
+bm_wp_deagle_conversionkit_desc: ".50AE conversion. Penetrates enemies."
+
+bm_wp_korth_conversionkit: "Electric Dream Kit"
+bm_wp_korth_conversionkit_desc: "Taser round conversion, effective within 10m.\nCannot penetrate enemies."
+
+bm_wp_supernova_conversion: "Flatline Tech Kit"
+bm_wp_supernova_conversion_desc: "Unloads all ammo at once. Penetrates enemies."
+
+bm_wp_ultima_body_kit: "Shock Therapy Kit"
+bm_wp_ultima_body_kit_desc: "Taser round conversion, effective within 10m."
+
+bm_wp_fmg9_conversion: "Hornet Kit"
+bm_wp_fmg9_conversion_desc: "Explosive conversion. Integrally suppressed."
+
+bm_wp_scout_exlusive: "Hunting Kit"
+bm_wp_scout_exlusive_desc: "5.56x45mm conversion."
+
+bm_wp_sko12_conversion: "Marshal Kit"
+bm_wp_sko12_conversion_desc: "Concussive conversion."
+
+bm_wp_tkb_conversion: "Wasteland Kit"
+bm_wp_tkb_conversion_desc: "Craft-built radium round conversion."
+
+bm_wp_contender_conversion: "Collateral Kit"
+bm_wp_contender_conversion_desc: "HE round conversion."
+
+bm_wp_kacchainsaw_conversionkit: "Crowd Control Kit"
+bm_wp_kacchainsaw_conversionkit_desc: "Taser round conversion, effective within 10m.\nCannot penetrate enemies."
+
+bm_wp_awp_conversion_dragonlore: "Dragon Lore Kit"
+bm_wp_awp_conversion_dragonlore_desc: "Penetrates walls."
+
+bm_wp_awp_conversion_wildlands: "Badlands Kit"
+bm_wp_awp_conversion_wildlands_desc: "HE round conversion."
+
+bm_wp_hcar_conversionkit: "Master-Craft Kit"
+bm_wp_hcar_conversionkit_desc: "Explosive conversion."
+
+bm_wp_hailstorm_conversion: "Prototype Kit"
+bm_wp_hailstorm_conversion_desc: "Unloads all ammo at once. Penetrates everything."
 
 bm_wp_m134_barrel_short_desc: "Reduces movement speed penalty."
 bm_wp_m134_body_upper_light_desc: "Reduces movement speed penalty."
+
+bm_wp_m4_uupg_m_strike: "Match Strike Magazine"
+bm_wp_m4_uupg_m_strike_desc: "Fires incendiary rounds. Reduced ammo pickup."
 
 # Deployables
 bm_equipment_ammo_bag_desc: "Contains enough ammo to fully refill one weapon and half of another weapon. Can be upgraded with Enforcer skills."
@@ -1132,21 +1181,22 @@ menu_deck2_1_skill: "$lv1;Max health increased by ##25##.\n\n$lv2;Max health inc
 menu_deck2_7_skill: "$lv1;Suppressed enemies can panic. Your target rate is increased by ##15%##.\n\n$lv2;Kills within ##10m## have a ##50%## chance to cause panic."
 
 menu_armorer_skill: "Impact Plate"
-menu_armorer_skill_desc: "$lv1;Tactical vests have their armor increased by ##25%##.\n\n$lv2;Armor is now increased by ##50%##.\n\n$lv3;Armor is now increased by ##75%##.\n\n$lv4;Armor is now increased by ##100%##. Armor recovery is ##50%## less effective and locked at ##50%## slower, but occurs even while in combat."
+menu_armorer_skill_desc: "$lv1;Armor recovery is ##50%## less effective and locked at ##50%## slower (cannot be sped up), but occurs even while in combat."
 
 menu_yakuza_speed: "Adrenaline"
 menu_yakuza_speed_desc: "$lv1;While below ##50%## health your movement speed scales with health lost, to a maximum of ##20%##.\n\n$lv2;Armor recovery speed also increases by up to ##50%## with health lost."
 
-menu_deck4_5_skill: "$lv1;Dodge increased by ##20##.\n\n$lv2;Dodge increased by ##40##.\n\n$lv3;Dodge increased by ##60##.\n\n$lv4;Dodging a bullet damages the enemy that fired it."
+menu_deck4_5: "Ricochet"
+menu_deck4_5_skill: "$lv1;Dodging a bullet damages the enemy that fired it."
 
 menu_rogue_switch: "$lv1;Weapon switch speed is increased by ##80%##.\n\n$lv2;Weapon switch speed is increased by ##160%##.\n\n$lv3;Weapon switch speed is increased by ##320%##."
 
-menu_hitman_skill_desc: "$lv1;Armor recovers ##15%## faster.\n\n$lv2;Armor recovers ##30%## faster.\n\n$lv3;Armor recovers ##45%## faster.\n\n$lv4;Your armor will always recover after a maximum of ##3## seconds, even while taking damage.\n"
+menu_hitman_skill_desc: "$lv1;Armor recovers ##15%## faster.\n\n$lv2;Armor recovers ##30%## faster.\n\n$lv3;Armor recovers ##45%## faster.\n\n$lv4;Your armor will always recover a maximum of ##3## seconds after breaking, even while taking damage."
 
 menu_break_skill: "$lv1;While you have armor, store ##2## health per crew kill. When armor breaks stored health is consumed on armor recovery.\n\n$lv2;Store ##5## health per crew kill.\n\n$lv3;Store ##8## health per crew kill. Stored health capacity increased by ##50%##."
 
 menu_crook_skill: "Composure"
-menu_crook_skill_desc: "$lv1;Ballistic vests have their armor increased by ##40%## and their dodge increased by ##5##.\n\n$lv2;Armor is now increased by ##80%## and dodge is increased by ##10##.\n\n$lv3;Armor is increased further to ##120%## and dodge is increased by ##15##."
+menu_crook_skill_desc: "$lv1;Ballistic vests have their armor increased by ##25%## and their dodge increased by ##5##.\n\n$lv2;Armor is now increased by ##50%## and dodge is increased by ##10##.\n\n$lv3;Armor is increased further to ##75%## and dodge is increased by ##15##."
 
 menu_burglar_stealth: "$lv1;Bag corpses ##20%## faster.\n\n$lv2;Answer pagers ##10%## faster.\n\n$lv3;Pick locks ##20%## faster."
 
