@@ -63,7 +63,7 @@ if NetworkHelper:IsClient() then
     for i = 1, 6 do EndingBits[i] = bit.band(bit.rshift(tonumber(EndingValue), i - 1), 1) == 1 end
     -- convert ending number into bits so we can reconstruct the campaign summary locally
 
-    local CampaignLength = HeistsPlayed >= 12 and loc:text("crimdusk_chat_campaign_long") or loc:text("crimdusk_chat_campaign_short")
+    local CampaignLength = tonumber(HeistsPlayed) >= 12 and loc:text("crimdusk_chat_campaign_long") or loc:text("crimdusk_chat_campaign_short")
     local CampaignWon = EndingBits[1] and loc:text("crimdusk_chat_success") or loc:text("crimdusk_chat_failure")
     local BainState = EndingBits[2] and loc:text("crimdusk_chat_bain_alive") or loc:text("crimdusk_chat_bain_dead")
     local VladState = EndingBits[3] and loc:text("crimdusk_chat_vlad_alive") or loc:text("crimdusk_chat_vlad_dead")
