@@ -228,7 +228,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "CrimDusk_InitModTweakData", func
   self.parts.wpn_fps_strike_incen_ammo = {
     a_obj = "a_body", type = "ammo", sub_type = "ammo_dragons_breath", stats = { value = 1 }, hit_effect = "dragonsbreath",
     unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy", third_unit = "units/payday2/weapons/wpn_upg_dummy/wpn_upg_dummy",
-    custom_stats = { bullet_class = "FlameBulletBase", dot_data_name = "ammo_dragons_breath", ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5 }
+    custom_stats = { bullet_class = "FlameBulletBase", dot_data_name = "ammo_dragons_breath", ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5, can_shoot_through_shield = false }
   }
   self.parts.wpn_fps_m4_uupg_m_strike.adds = { "wpn_fps_strike_incen_ammo" }
 

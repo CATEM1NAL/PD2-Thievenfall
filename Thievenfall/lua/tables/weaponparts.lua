@@ -123,7 +123,7 @@ Global.CrimDusk.weapon_parts = {
     wpn_fps_lmg_kacchainsaw_conversionkit = { ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5 },
     wpn_fps_snp_awp_conversion_dragonlore = { fire_rate_multiplier = 0.683 },
     wpn_fps_lmg_hcar_body_conversionkit = { fire_rate_multiplier = 0.3, ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5 },
-    wpn_fps_hailstorm_conversion = { fire_rate_multiplier = 4 }
+    wpn_fps_hailstorm_conversion = { fire_rate_multiplier = 4, ammo_pickup_min_mul = 0.5, ammo_pickup_max_mul = 0.5 }
   },
 
   perks = {
